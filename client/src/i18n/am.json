@@ -1,0 +1,641 @@
+{
+  "_review": "Amharic translations are machine-assisted drafts flagged for native-speaker review before the demo.",
+  "app": {
+    "name": "SafeBridge",
+    "tagline": "በኢትዮጵያ ላሉ ሴቶችና ልጃገረዶች ደህንነቱ የተጠበቀና ሚስጥራዊ ድጋፍ"
+  },
+  "common": {
+    "next": "ቀጣይ",
+    "back": "ተመለስ",
+    "save": "አስቀምጥ",
+    "saving": "በማስቀመጥ ላይ…",
+    "saved": "ተቀምጧል",
+    "cancel": "ሰርዝ",
+    "edit": "አስተካክል",
+    "delete": "አጥፋ",
+    "archive": "ወደ ማህደር",
+    "restore": "መልስ",
+    "close": "ዝጋ",
+    "continue": "ቀጥል",
+    "signOut": "ውጣ",
+    "loading": "በመጫን ላይ…",
+    "optional": "አማራጭ",
+    "required": "አስፈላጊ",
+    "yes": "አዎ",
+    "no": "አይ",
+    "notProvided": "አልተሰጠም",
+    "withheld": "በእርስዎ የተከለከለ",
+    "sample": "የናሙና መረጃ – ለቅድመ እይታ ብቻ",
+    "laterPhase": "በዚህ ፕሮቶታይፕ በቀጣይ ምዕራፍ ይገኛል።",
+    "errorGeneric": "ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "selectPlaceholder": "ይምረጡ…",
+    "home": "መነሻ",
+    "notFoundTitle": "ገጹ አልተገኘም",
+    "notFoundBody": "ይህ ገጽ የለም።",
+    "goHome": "ወደ መነሻ ገጽ ይሂዱ"
+  },
+  "topbar": {
+    "skip": "ወደ ዋናው ይዘት ይዝለሉ",
+    "language": "ቋንቋ",
+    "voice": "ድምፅ",
+    "voiceTitle": "የማንበቢያ ድምፅ",
+    "voiceAmharic": "የአማርኛ ድምፅ",
+    "voiceEnglish": "የእንግሊዝኛ ድምፅ",
+    "voiceMekdes": "መቅደስ (ነባሪ)",
+    "voiceAmeha": "አምሃ",
+    "voiceEnglishConfigured": "የተዋቀረ የእንግሊዝኛ ድምፅ",
+    "quickExit": "በፍጥነት ውጣ",
+    "quickExitTooltip": "ይህን ድረ-ገጽ ወዲያውኑ ይለቃል እና በዚህ አሳሽ ውስጥ ያለውን መረጃ ያጸዳል። እንደ ታሪክ ያሉ ሁሉንም የአሳሽ ዱካዎች መወገዳቸውን ዋስትና አይሰጥም።",
+    "openDashboard": "የእኔ ዳሽቦርድ ክፈት",
+    "partnerArea": "የአጋር ዳሽቦርድ",
+    "adminArea": "የአስተዳዳሪ ማዕከል"
+  },
+  "prototype": {
+    "notice": "ፕሮቶታይፕ – ምናባዊ መረጃ ብቻ ይጠቀሙ።",
+    "ai": "ይህ ፕሮቶታይፕ ለአንዳንድ አማራጭ ባህሪያት AI ይጠቀማል።"
+  },
+  "landing": {
+    "heroTitle": "ወደሚፈልጉት ድጋፍ የሚያደርስ ደህንነቱ የተጠበቀ ድልድይ",
+    "heroSubtitle": "የደረሰብዎትን በሚስጥር ያሳውቁ፣ እና ታማኝ ከሆኑ የሕግ፣ የጤና፣ የሥነ-ልቦና-ማህበራዊ እና የጥበቃ አገልግሎቶች ጋር ይገናኙ – እርስዎ ሲፈቅዱ ብቻ።",
+    "getStarted": "ይጀምሩ",
+    "signIn": "የደህንነት መለያ አለኝ",
+    "capabilitiesTitle": "እዚህ ማድረግ የሚችሉት",
+    "cap1Title": "ሚስጥራዊ የጾታዊ ጥቃት ሪፖርት",
+    "cap1Desc": "የደረሰብዎትን በራስዎ ቃላት ይመዝግቡ እና ለሕግ ድጋፍ ሪፈራል ያዘጋጁ። ያለ እርስዎ ፈቃድ ምንም አይላክም።",
+    "cap2Title": "ከሕግ፣ ጤና፣ ሥነ-ልቦና-ማህበራዊ እና ጥበቃ አገልግሎቶች ጋር ይገናኙ",
+    "cap2Desc": "በአቅራቢያዎ ያሉ የተረጋገጡ ድርጅቶችንና ባለሙያዎችን፣ እንዴት እንደሚያገኟቸው እና መቼ ክፍት እንደሆኑ ይመልከቱ።",
+    "cap3Title": "እርዳታ የት እና እንዴት እንደሚፈልጉ በAI የታገዘ መመሪያ",
+    "cap3Desc": "ስለ መድረኩ ወይም እርዳታ የት እንደሚገኝ ማንኛውንም ጥያቄ የእርዳታ ረዳቱን በአማርኛ ወይም በእንግሊዝኛ ይጠይቁ።",
+    "howTitle": "እንዴት ይሠራል",
+    "how1Title": "የደህንነት መለያ ይፍጠሩ",
+    "how1Desc": "ተለዋጭ ስም እና የይለፍ ኮድ ብቻ። ስልክ ቁጥር ወይም ኢሜይል አያስፈልግም።",
+    "how2Title": "የሚያስፈልግዎትን ይንገሩን",
+    "how2Desc": "አጭር መገለጫ እና እርዳታ የሚፈልጉበት ጉዳይ። የማይፈልጉትን መከልከል ይችላሉ።",
+    "how3Title": "አገልግሎት ይምረጡ",
+    "how3Desc": "ሪፖርት ከሕግ ድጋፍ ጋር፣ ጤና፣ ሥነ-ልቦና-ማህበራዊ ድጋፍ ወይም ጥበቃ።",
+    "how4Title": "ምን እንደሚጋራ እርስዎ ይወስናሉ",
+    "how4Desc": "አንድ ድርጅት የሚቀበለውን በትክክል ይመልከቱ፣ ይፍቀዱ፣ እና ምላሾችን ይከታተሉ።",
+    "privacyTitle": "የእርስዎ ግላዊነትና ደህንነት ይቀድማል",
+    "privacyConsentTitle": "ፈቃድ ይቀድማል",
+    "privacyConsentDesc": "እርስዎ አዎ ካላሉ በስተቀር ምንም ነገር ለማንም ድርጅት አይጋራም። በኋላ ፈቃድዎን ማንሳት ይችላሉ።",
+    "privacyMinimumTitle": "አነስተኛ መጋራት",
+    "privacyMinimumDesc": "አገልግሎቱ የሚያስፈልገው ብቻ ይጋራል። እንዲከለከል ያደረጉት መስክ በፍጹም አይላክም።",
+    "privacyExitTitle": "በፍጥነት ውጣ",
+    "privacyExitDesc": "አንድ ንክኪ ድረ-ገጹን ይለቃል እና በዚህ አሳሽ ውስጥ ያለውን መረጃ ያጸዳል።",
+    "privacyHonestTitle": "ስለ ገደቦች ግልጽ ነን",
+    "privacyHonestDesc": "መረጃዎ በምስጠራ ይቀመጣል። ፍጹም ስም-አልባነትን ቃል አንገባም፣ እና ማን ምን ማየት እንደሚችል እናብራራለን።",
+    "partnerTitle": "ድጋፍ የሚሰጡ ድርጅት ወይም ባለሙያ ነዎት?",
+    "partnerDesc": "የተፈቀዱ ሪፈራሎችን በደህንነት ለመቀበል እንደ የተረጋገጠ አጋር ይቀላቀሉ።",
+    "partnerCta": "እንደ አጋር ወይም ባለሙያ ይመዝገቡ",
+    "partnerSignIn": "የአጋር መግቢያ",
+    "footer": "SafeBridge ኢትዮጵያ – የሃካቶን ፕሮቶታይፕ። የአደጋ ጊዜ አገልግሎት አይደለም።"
+  },
+  "auth": {
+    "title": "የእርስዎ የደህንነት መለያ",
+    "subtitle": "የደህንነት መለያ መረጃዎን በግል ይጠብቃል። ተለዋጭ ስም እና የይለፍ ኮድ ብቻ ያስፈልግዎታል።",
+    "createTab": "የደህንነት መለያ ይፍጠሩ",
+    "signInTab": "ይግቡ",
+    "alias": "ተለዋጭ ስም",
+    "aliasHelp": "በመድረኩ ላይ የሚታይ ስም። ሕጋዊ ስምዎን አይጠቀሙ።",
+    "passcode": "የይለፍ ኮድ",
+    "passcodeHelp": "ቢያንስ 6 ቁምፊዎች። በደህንነት ያስቀምጡት – ያለ ኢሜይል ወይም ስልክ መልሶ ማግኘት አይቻልም።",
+    "passcodeConfirm": "የይለፍ ኮዱን ይድገሙ",
+    "passcodeConfirmHelp": "ተመሳሳዩን የይለፍ ኮድ እንደገና ይጻፉ።",
+    "passcodeMismatch": "የይለፍ ኮዶቹ አይመሳሰሉም።",
+    "language": "የሚመርጡት ቋንቋ",
+    "languageHelp": "በመድረኩ ላይ መጠቀም የሚፈልጉት ቋንቋ።",
+    "create": "የደህንነት መለያ ፍጠር",
+    "signIn": "ግባ",
+    "aliasTaken": "ይህ ተለዋጭ ስም ጥቅም ላይ ውሏል። እባክዎ ሌላ ይምረጡ።",
+    "invalid": "ተለዋጭ ስሙ ወይም የይለፍ ኮዱ ትክክል አይደለም።",
+    "privacyNote": "ስልክ ቁጥርዎን ወይም ኢሜይልዎን አንጠይቅም። መረጃዎ በምስጠራ ይቀመጣል።"
+  },
+  "staffLogin": {
+    "partnerTitle": "የአጋር መግቢያ",
+    "partnerSubtitle": "ለተረጋገጡ ድርጅቶች ሠራተኞች እና ለተረጋገጡ ግለሰብ ባለሙያዎች።",
+    "adminTitle": "የአስተዳዳሪ መግቢያ",
+    "adminSubtitle": "ለመድረኩ አስተዳዳሪዎች ብቻ።",
+    "email": "ኢሜይል",
+    "emailHelp": "ለመለያዎ የተመዘገበው የኢሜይል አድራሻ።",
+    "password": "የይለፍ ቃል",
+    "passwordHelp": "የመለያዎ የይለፍ ቃል።",
+    "signIn": "ግባ",
+    "invalid": "ኢሜይሉ ወይም የይለፍ ቃሉ ትክክል አይደለም።",
+    "wrongRole": "ይህ መለያ ይህን ክፍል መክፈት አይችልም።",
+    "registerPrompt": "እስካሁን አጋር አይደሉም?"
+  },
+  "onboarding": {
+    "title": "ቦታዎን ያዘጋጁ",
+    "stepProfile": "መገለጫ",
+    "stepIssue": "የጉዳይ መዝገብ",
+    "stepReview": "ግምገማ",
+    "stepOf": "ደረጃ {{current}} ከ {{total}}",
+    "profileIntro": "እነዚህ መረጃዎች በሚያስፈልጉበት ቦታ ሁሉ እንደገና ጥቅም ላይ ይውላሉ፣ ስለዚህ አንድ ጊዜ ብቻ ያስገባሉ። አስፈላጊ የሆኑት ተለዋጭ ስም፣ ቋንቋ እና ክልል ብቻ ናቸው።",
+    "issueIntro": "አንድ ክስተት ወይም ስጋት ይመዝግቡ። በኋላ ተጨማሪ ማከል ይችላሉ። አስፈላጊ፦ የጥቃቱ ዓይነት፣ የተፈጸመው ነገር፣ እና አሁንም እየቀጠለ መሆኑ።",
+    "savedIssues": "ያከሏቸው የጉዳይ መዝገቦች",
+    "addAnother": "ሌላ የጉዳይ መዝገብ ያክሉ",
+    "saveIssue": "የጉዳይ መዝገቡን አስቀምጥ",
+    "issueSaved": "የጉዳይ መዝገቡ ተቀምጧል።",
+    "reviewIntro": "መረጃዎን ያረጋግጡ። “በእርስዎ የተከለከለ” የተባሉ መስኮች ለድርጅቶች፣ ለሰነዶች ወይም ለAI በፍጹም አይጋሩም።",
+    "finish": "ጨርስ እና ወደ አገልግሎቶች ሂድ",
+    "needIssue": "ለመቀጠል እባክዎ ቢያንስ አንድ የጉዳይ መዝገብ ያክሉ።"
+  },
+  "fields": {
+    "profile": {
+      "alias": {
+        "label": "ተለዋጭ ስም",
+        "help": "በመድረኩ ላይ የሚታይ ስም። ሕጋዊ ስምዎ አይደለም።"
+      },
+      "preferredLanguage": {
+        "label": "የሚመርጡት ቋንቋ",
+        "help": "መጠቀም የሚፈልጉት ቋንቋ፦ አማርኛ ወይም እንግሊዝኛ።"
+      },
+      "region": {
+        "label": "ክልል",
+        "help": "አሁን ያሉበት ክልል። በአቅራቢያዎ ያሉ አገልግሎቶችን ለማግኘት ይረዳል።"
+      },
+      "city": {
+        "label": "ከተማ",
+        "help": "አማራጭ። በጣም ቅርብ የሆኑ አገልግሎቶችን ለማግኘት ይረዳል።"
+      },
+      "fullName": {
+        "label": "ሙሉ ስም",
+        "help": "አማራጭ። ድርጅቶች እንዲያውቁት ከፈለጉ ብቻ ያስገቡ።"
+      },
+      "ageRange": {
+        "label": "የዕድሜ ክልል",
+        "help": "አማራጭ። አንዳንድ አገልግሎቶች ለተወሰኑ የዕድሜ ቡድኖች ናቸው።"
+      },
+      "safeContactMethod": {
+        "label": "እርስዎን በደህንነት የማግኛ መንገድ",
+        "help": "አማራጭ። አንድ ድርጅት እርስዎን እንዴት በደህንነት ሊያገኝዎ እንደሚችል።"
+      },
+      "safeContactDetail": {
+        "label": "ደህንነቱ የተጠበቀ የመገኛ ዝርዝር",
+        "help": "አማራጭ። ከላይ ላለው መንገድ የሚያገለግል ቁጥር፣ ኢሜይል ወይም ደህንነቱ የተጠበቀ ቦታ።"
+      },
+      "safeContactTime": {
+        "label": "እርስዎን ለማግኘት ደህንነቱ የተጠበቀ ሰዓት",
+        "help": "አማራጭ። ለምሳሌ፦ በሥራ ቀናት ጠዋት ብቻ።"
+      },
+      "accessibilityNeeds": {
+        "label": "የተደራሽነት ፍላጎቶች",
+        "help": "አማራጭ። ድርጅቶች በተሻለ እንዲደግፉዎት ይረዳል።"
+      },
+      "supportNeeds": {
+        "label": "ሊያስፈልጉኝ የሚችሉ አገልግሎቶች",
+        "help": "አማራጭ። ትክክለኛዎቹን አማራጮች መጀመሪያ እንድናሳይዎ ይረዳል።"
+      }
+    },
+    "issue": {
+      "issueType": {
+        "label": "የጥቃቱ ዓይነት",
+        "help": "በጣም ቅርብ የሆነውን ዓይነት ይምረጡ። “ሌላ” መምረጥ ይችላሉ።"
+      },
+      "narrative": {
+        "label": "ምን ተፈጠረ",
+        "help": "በራስዎ ቃላት፣ የፈለጉትን ያህል ይግለጹ።"
+      },
+      "occurredOn": {
+        "label": "የተፈጸመበት ቀን",
+        "help": "አማራጭ። እርግጠኛ ካልሆኑ ባዶ ይተዉት።"
+      },
+      "occurredPeriodNote": {
+        "label": "ወይም ግምታዊ ጊዜ",
+        "help": "አማራጭ። ለምሳሌ፦ “ባለፈው መጋቢት አካባቢ” ወይም “ባለፈው ዓመት ውስጥ”።"
+      },
+      "isOngoing": {
+        "label": "አሁንም እየቀጠለ ነው?",
+        "help": "ሁኔታው እየቀጠለ ከሆነ ይንገሩን፣ አስቸኳይ የደህንነት መረጃ እንድናሳይዎ።"
+      },
+      "incidentRegion": {
+        "label": "የተፈጸመበት ክልል",
+        "help": "አማራጭ።"
+      },
+      "incidentCity": {
+        "label": "የተፈጸመበት ከተማ",
+        "help": "አማራጭ።"
+      },
+      "incidentPlaceNote": {
+        "label": "የቦታ ማስታወሻ",
+        "help": "አማራጭ። ለምሳሌ፦ ቤት ውስጥ፣ ሥራ ቦታ፣ በኢንተርኔት።"
+      },
+      "perpetratorRelationship": {
+        "label": "ከጎዳዎት ሰው ጋር ያለዎት ግንኙነት",
+        "help": "አማራጭ።"
+      },
+      "perpetratorDetails": {
+        "label": "ስለዚያ ሰው ዝርዝር",
+        "help": "አማራጭ። ለማጋራት ደህንነት የሚሰማዎትን ብቻ።"
+      },
+      "healthConcern": {
+        "label": "አሁን የጤና ስጋት አለዎት?",
+        "help": "አማራጭ። ለምሳሌ ጉዳት ወይም ህመም።"
+      },
+      "healthConcernNote": {
+        "label": "የጤና ስጋት ማስታወሻ",
+        "help": "አማራጭ። ስለሱ ጥቂት ቃላት።"
+      },
+      "previousReport": {
+        "label": "ይህን ከዚህ በፊት ሪፖርት አድርገዋል?",
+        "help": "አማራጭ።"
+      },
+      "previousReportNote": {
+        "label": "የቀድሞ ሪፖርት ማስታወሻ",
+        "help": "አማራጭ። የት ወይም መቼ ሪፖርት እንዳደረጉ።"
+      },
+      "witnessesNote": {
+        "label": "ምስክሮች",
+        "help": "አማራጭ። የተፈጠረውን ያየ ወይም የሚያውቅ ሰው።"
+      },
+      "desiredOutcomes": {
+        "label": "የሚፈልጉት እርዳታ",
+        "help": "አማራጭ። የሚመለከቱትን ሁሉ ይምረጡ።"
+      }
+    }
+  },
+  "options": {
+    "language": {
+      "am": "አማርኛ",
+      "en": "English (እንግሊዝኛ)"
+    },
+    "region": {
+      "ADDIS_ABABA": "አዲስ አበባ",
+      "AFAR": "አፋር",
+      "AMHARA": "አማራ",
+      "BENISHANGUL_GUMUZ": "ቤኒሻንጉል ጉሙዝ",
+      "CENTRAL_ETHIOPIA": "ማዕከላዊ ኢትዮጵያ",
+      "DIRE_DAWA": "ድሬ ዳዋ",
+      "GAMBELA": "ጋምቤላ",
+      "HARARI": "ሐረሪ",
+      "OROMIA": "ኦሮሚያ",
+      "SIDAMA": "ሲዳማ",
+      "SOMALI": "ሶማሌ",
+      "SOUTH_ETHIOPIA": "ደቡብ ኢትዮጵያ",
+      "SOUTH_WEST_ETHIOPIA": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች",
+      "TIGRAY": "ትግራይ"
+    },
+    "ageRange": {
+      "UNDER_18": "ከ18 በታች",
+      "AGE_18_24": "18–24",
+      "AGE_25_34": "25–34",
+      "AGE_35_44": "35–44",
+      "AGE_45_54": "45–54",
+      "AGE_55_PLUS": "55 እና ከዚያ በላይ"
+    },
+    "safeContactMethod": {
+      "NONE": "አትገናኙኝ",
+      "PHONE": "የስልክ ጥሪ",
+      "SMS": "አጭር የጽሑፍ መልዕክት",
+      "EMAIL": "ኢሜይል",
+      "IN_PERSON": "ደህንነቱ በተጠበቀ ቦታ በአካል"
+    },
+    "accessibilityNeed": {
+      "VISION": "የእይታ",
+      "HEARING": "የመስማት",
+      "MOBILITY": "የእንቅስቃሴ",
+      "COGNITIVE": "የአእምሮ",
+      "SPEECH": "የንግግር",
+      "LOW_LITERACY": "ዝቅተኛ የማንበብና የመጻፍ ችሎታ"
+    },
+    "serviceCategory": {
+      "LEGAL": "ሕግ",
+      "HEALTHCARE": "ጤና",
+      "PSYCHOSOCIAL": "ሥነ-ልቦና-ማህበራዊ",
+      "PROTECTION": "ጥበቃ"
+    },
+    "issueType": {
+      "PHYSICAL": "አካላዊ",
+      "SEXUAL": "ወሲባዊ",
+      "PSYCHOLOGICAL": "ሥነ-ልቦናዊ",
+      "ECONOMIC": "ኢኮኖሚያዊ",
+      "HARMFUL_TRADITIONAL_PRACTICE": "ጎጂ ልማዳዊ ድርጊት",
+      "ONLINE_ABUSE": "የኢንተርኔት ጥቃት",
+      "OTHER": "ሌላ"
+    },
+    "perpetratorRelationship": {
+      "INTIMATE_PARTNER": "የአሁን አጋር ወይም ባለቤት",
+      "FORMER_PARTNER": "የቀድሞ አጋር ወይም ባለቤት",
+      "FAMILY_MEMBER": "የቤተሰብ አባል",
+      "ACQUAINTANCE": "የማውቀው ሰው",
+      "EMPLOYER_OR_COLLEAGUE": "አሠሪ ወይም የሥራ ባልደረባ",
+      "AUTHORITY_FIGURE": "ሥልጣን ያለው ሰው",
+      "STRANGER": "የማላውቀው ሰው",
+      "OTHER": "ሌላ",
+      "PREFER_NOT_TO_SAY": "መናገር አልፈልግም"
+    },
+    "previousReport": {
+      "NONE": "አይ",
+      "POLICE": "አዎ፣ ለፖሊስ",
+      "OTHER": "አዎ፣ ሌላ ቦታ"
+    },
+    "desiredOutcome": {
+      "SAFETY": "ደህንነቴ እንዲጠበቅ",
+      "MEDICAL_CARE": "የሕክምና እርዳታ",
+      "COUNSELLING": "የማናግረው ሰው",
+      "LEGAL_ADVICE_OR_ACTION": "የሕግ እርዳታ",
+      "SHELTER": "ደህንነቱ የተጠበቀ መቆያ ቦታ",
+      "INFORMATION_ONLY": "መረጃ ብቻ",
+      "OTHER": "ሌላ"
+    },
+    "providerType": {
+      "ORGANIZATION": "ድርጅት",
+      "INDIVIDUAL": "ግለሰብ ባለሙያ"
+    }
+  },
+  "withhold": {
+    "share": "አጋራ",
+    "withhold": "ከልክል",
+    "aria": "“{{field}}”ን ከሪፈራሎች፣ ሰነዶች እና AI ከልክል",
+    "hint": "የተከለከሉ መስኮች በመለያዎ ውስጥ ይቀመጣሉ ነገር ግን በፍጹም አይጋሩም።"
+  },
+  "urgent": {
+    "title": "ደህንነትዎ አሁን አስፈላጊ ነው",
+    "body": "አፋጣኝ አደጋ ላይ ከሆኑ፣ ወደ ደህንነቱ የተጠበቀ ቦታ ለመሄድ ይሞክሩ እና የአደጋ ጊዜ እርዳታ ያግኙ። SafeBridge የአደጋ ጊዜ አገልግሎት መላክ አይችልም።",
+    "contactsTitle": "የአደጋ ጊዜ መገኛዎች",
+    "noContacts": "የተረጋገጡ የአደጋ ጊዜ መገኛዎች በቡድኑ እየተረጋገጡ ነው፤ እዚህ ይታያሉ።",
+    "call": "{{number}} ይደውሉ"
+  },
+  "voice": {
+    "mic": "በ“{{field}}” ውስጥ ይናገሩ",
+    "readBack": "“{{field}}”ን ጮክ ብለህ አንብብ",
+    "readLabel": "የ“{{field}}” ርዕስና ማብራሪያ አንብብ",
+    "ask": "ስለ “{{field}}” የእርዳታ ረዳቱን ይጠይቁ"
+  },
+  "assistant": {
+    "open": "የእርዳታ ረዳት",
+    "title": "የእርዳታ ረዳት",
+    "intro": "ሰላም፣ ማንኛውንም መስክ፣ መድረኩ እንዴት እንደሚሠራ እና እርዳታ የት እንደሚገኝ ማብራራት እችላለሁ። አጠቃላይ መረጃ እሰጣለሁ እንጂ የሕግ ምክር ወይም የሕክምና ምርመራ አይደለም።",
+    "placeholder": "ጥያቄዎን ይጻፉ…",
+    "send": "ላክ",
+    "mic": "ጥያቄዎን ይናገሩ",
+    "readAloud": "ይህን መልስ ጮክ ብለህ አንብብ",
+    "historyNote": "የውይይቱ ታሪክ በዚህ አሳሽ ውስጥ ብቻ ይቆያል።",
+    "askingAbout": "እየጠየቁ ያሉት ስለ፦ {{field}}",
+    "mockReply": "ይህ የእርዳታ ረዳቱ ቅድመ እይታ ነው። ቀጥተኛ መልሶች በዚህ ፕሮቶታይፕ በቀጣይ ምዕራፍ ይመጣሉ።",
+    "chipHowWorks": "ይህ መድረክ እንዴት ይሠራል?",
+    "chipShared": "ለድርጅቶች ምን ይጋራል?",
+    "chipWithhold": "“ከልክል” ማለት ምን ማለት ነው?",
+    "chipWhereHelp": "በአቅራቢያዬ እርዳታ የት አገኛለሁ?",
+    "chipQuickExit": "“በፍጥነት ውጣ” ምን ያደርጋል?"
+  },
+  "services": {
+    "title": "የአገልግሎት ማዕከል",
+    "subtitle": "የሚያስፈልግዎትን ይምረጡ። ያለ እርስዎ ፈቃድ ምንም አይጋራም።",
+    "reportTitle": "ሚስጥራዊ የጾታዊ ጥቃት ሪፖርት",
+    "reportDesc": "ሚስጥራዊ ሪፖርት ያዘጋጁ፣ ከፈለጉም ለሕግ ድጋፍ ድርጅት የሪፈራል ሰነድ።",
+    "healthTitle": "ጤና",
+    "healthDesc": "የተረጋገጡ የጤና አገልግሎቶችን ያግኙ እና ሪፈራል ለመላክ ይወስኑ።",
+    "psychTitle": "የሥነ-ልቦና-ማህበራዊ ድጋፍ",
+    "psychDesc": "አማካሪዎችንና የድጋፍ ቡድኖችን ያግኙ እና ሪፈራል ለመላክ ይወስኑ።",
+    "protectionTitle": "የጥበቃ አገልግሎቶች",
+    "protectionDesc": "የደህንነት ዕቅድና ደህንነቱ የተጠበቀ ቦታ አገልግሎቶችን ያግኙ እና ሪፈራል ለመላክ ይወስኑ።",
+    "open": "ክፈት",
+    "consentNote": "ያለ እርስዎ ፈቃድ ምንም አይጋራም።"
+  },
+  "dashboard": {
+    "title": "የእኔ ዳሽቦርድ",
+    "greeting": "እንኳን ደህና መጡ፣ {{alias}}",
+    "intro": "መገለጫዎን፣ የጉዳይ መዝገቦችዎን እና የግላዊነት ምርጫዎችዎን እዚህ ያስተዳድሩ።",
+    "goServices": "ወደ አገልግሎት ማዕከል",
+    "profileTitle": "የእኔ መገለጫ",
+    "profileSaved": "መገለጫው ተቀምጧል።",
+    "anonymityTitle": "የስም-አልባነት ምርጫዎች",
+    "anonymityIntro": "የትኞቹን አማራጭ መለያ መስኮች እንደሚከለክሉ ይምረጡ። የተከለከሉ መስኮች በሪፈራሎች፣ ሰነዶች ወይም AI ውስጥ በፍጹም አይካተቱም።",
+    "withholdAll": "ሁሉንም አማራጭ መለያ መስኮች ከልክል",
+    "shareAll": "ሁሉንም አማራጭ መስኮች አጋራ",
+    "anonymitySaved": "የስም-አልባነት ምርጫዎች ተቀምጠዋል።",
+    "issuesTitle": "የእኔ የጉዳይ መዝገቦች",
+    "addIssue": "የጉዳይ መዝገብ ያክሉ",
+    "noIssues": "እስካሁን የጉዳይ መዝገብ የለዎትም።",
+    "showArchived": "በማህደር ያሉትን አሳይ",
+    "archived": "በማህደር",
+    "active": "ንቁ",
+    "ongoing": "እየቀጠለ ያለ",
+    "recorded": "የተመዘገበው {{date}}",
+    "editIssue": "የጉዳይ መዝገብ አስተካክል",
+    "newIssue": "አዲስ የጉዳይ መዝገብ",
+    "issueSaved": "የጉዳይ መዝገቡ ተቀምጧል።",
+    "issueArchived": "የጉዳይ መዝገቡ ወደ ማህደር ገብቷል።",
+    "issueRestored": "የጉዳይ መዝገቡ ተመልሷል።",
+    "deleteIssueTitle": "ይህን የጉዳይ መዝገብ ልጥፋ?",
+    "deleteIssueBody": "ይህ የጉዳይ መዝገቡን እና ከሱ ጋር የተያያዙ ሪፖርቶችን ከመለያዎ ለዘለቄታው ያጠፋል። መመለስ አይቻልም። ሪፈራል የደረሳቸው ድርጅቶች የተላከላቸውን ቅጂ ይይዛሉ።",
+    "deleteIssueConfirm": "ለዘለቄታው አጥፋ",
+    "issueDeleted": "የጉዳይ መዝገቡ ጠፍቷል።",
+    "reportsTitle": "የእኔ ሪፖርቶች",
+    "noReports": "እስካሁን ሪፖርት የለዎትም። እንደ ረቂቅ ያስቀመጧቸው ወይም የላኳቸው ሪፖርቶች እዚህ ይታያሉ።",
+    "referralsTitle": "የእኔ ሪፈራሎች",
+    "noReferrals": "እስካሁን ምንም ሪፈራል አልላኩም። ሲልኩ፣ ሁኔታቸውና ምላሾቻቸው እዚህ ይታያሉ።",
+    "latestResponse": "የቅርብ ጊዜ ምላሽ",
+    "view": "ይመልከቱ",
+    "accountTitle": "መለያዬን አጥፋ",
+    "accountBody": "የደህንነት መለያዎን፣ መገለጫዎን፣ የጉዳይ መዝገቦችዎን፣ ሪፖርቶችዎንና የሪፈራል መዝገቦችዎን ለዘለቄታው ያጥፉ።",
+    "deleteAccount": "መለያዬንና መረጃዬን አጥፋ",
+    "deleteAccountTitle": "መለያዎንና ሁሉንም መረጃ ልጥፋ?",
+    "deleteAccountBody": "ይህ በደህንነት መለያዎ ውስጥ ያለውን ሁሉ ለዘለቄታው ያጠፋል። መመለስ አይቻልም። ሪፈራል የደረሳቸው ድርጅቶች የተላከላቸውን ቅጂ ይይዛሉ፤ መለያዎን ማጥፋት አይመልሰውም።",
+    "deleteAccountConfirmLabel": "ለማረጋገጥ DELETE ብለው ይጻፉ",
+    "deleteAccountConfirm": "ሁሉንም አጥፋ",
+    "privacyTitle": "ምን ይቀመጣል፣ ማን ማየት ይችላል",
+    "privacyBody": "መገለጫዎና የጉዳይ መዝገቦችዎ በምስጠራ ይቀመጣሉ። እርስዎ ብቻ ማየት ይችላሉ። ድርጅቶች የሚያዩት እንዲላክላቸው የፈቀዱትን ብቻ ነው። የመድረኩ አስተዳዳሪዎች የጉዳይ መዝገቦችዎን ማንበብ አይችሉም።"
+  },
+  "reportStatus": {
+    "DRAFT": "ረቂቅ",
+    "READY": "ዝግጁ",
+    "REFERRED": "ተልኳል"
+  },
+  "referralStatus": {
+    "SENT": "ተልኳል",
+    "PENDING_MANUAL_DELIVERY": "በSafeBridge ቡድን እየደረሰ ነው",
+    "DELIVERED_MANUALLY": "በSafeBridge ቡድን ደርሷል",
+    "RECEIVED": "ደርሷል",
+    "IN_REVIEW": "እየታየ ነው",
+    "SUPPORT_ARRANGED": "ድጋፍ ተዘጋጅቷል",
+    "UNABLE_TO_ASSIST": "መርዳት አልተቻለም",
+    "CLOSED": "ተዘግቷል",
+    "WITHDRAWN": "በእርስዎ ተነስቷል"
+  },
+  "report": {
+    "title": "ሚስጥራዊ የጾታዊ ጥቃት ሪፖርት",
+    "step1": "የጉዳይ መዝገብ",
+    "step2": "የሪፖርት ዝርዝሮች",
+    "step3": "የሕግ ድጋፍ ድርጅት",
+    "step4": "የሪፈራል ሰነድ",
+    "step5": "ግምገማና ፈቃድ",
+    "step6": "ተልኳል",
+    "chooseIssue": "የትኛውን የጉዳይ መዝገብ ሪፖርት ማድረግ ይፈልጋሉ?",
+    "addNewIssue": "አዲስ የጉዳይ መዝገብ ያክሉ",
+    "purpose": "የሪፖርቱ ዓላማ",
+    "purposeHelp": "የሚመለከቱትን ሁሉ ይምረጡ።",
+    "purposeDOCUMENTATION": "ለመዝገብ",
+    "purposeLEGAL_COMPLAINT": "የሕግ ክስ",
+    "purposePROTECTION_ORDER": "የጥበቃ ትዕዛዝ",
+    "purposeOTHER": "ሌላ",
+    "evidence": "ያለ ማስረጃ (ይግለጹ ብቻ)",
+    "evidenceHelp": "እንደ መልዕክቶች ወይም የሕክምና መዝገቦች ያሉ ማስረጃዎችን ይግለጹ። ምንም አይስቀሉ።",
+    "previousLegalAction": "የቀድሞ የሕግ እርምጃ",
+    "previousLegalActionHelp": "ማንኛውም የቀድሞ ክስ ወይም የፍርድ ቤት ሂደት።",
+    "urgency": "አስቸኳይነት",
+    "urgencyHelp": "ድጋፍ ምን ያህል በቅርቡ ያስፈልግዎታል?",
+    "urgencyLOW": "አስቸኳይ አይደለም",
+    "urgencyMEDIUM": "በጥቂት ሳምንታት ውስጥ",
+    "urgencyHIGH": "በተቻለ ፍጥነት",
+    "additionalStatement": "ተጨማሪ መግለጫ",
+    "additionalStatementHelp": "ድርጅቱ እንዲያውቅ የሚፈልጉት ሌላ ነገር።",
+    "requestLegal": "የሕግ ድጋፍ ይጠይቃሉ?",
+    "requestLegalHelp": "አይ ከመረጡ፣ ሪፖርቱ በዳሽቦርድዎ ውስጥ እንደ ረቂቅ ይቀመጣል።",
+    "saveDraft": "እንደ ረቂቅ አስቀምጥ",
+    "aiTab": "በAI የተሻሻለ ማጠቃለያ",
+    "structuredTab": "የተደራጀ ዋና",
+    "aiUnavailableTitle": "በAI የተሻሻለው ማጠቃለያ አይገኝም",
+    "aiUnavailableReason": "ማጠቃለያውን ለማደራጀት በቂ መረጃ የለም።",
+    "missing": "የጎደለው፦",
+    "submitOwn": "የራስዎን ግብዓቶች፣ የተደራጁ ግን በAI ያልተሻሻሉ፣ ያስገባሉ?",
+    "useThisVersion": "ይህን ቅጂ ተጠቀም",
+    "editInputs": "ተመልሼ ግብዓቶቼን ላስተካክል",
+    "simulateAiFail": "ቅድመ እይታ፦ AI የማይገኝበትን ሁኔታ አሳይ",
+    "simulateAiOk": "ቅድመ እይታ፦ የAI ማጠቃለያውን አሳይ",
+    "sentTitle": "ሪፈራልዎ ተልኳል",
+    "sentBody": "ሁኔታውን በዳሽቦርድዎ ውስጥ መከታተል ይችላሉ።",
+    "toDashboard": "ወደ ዳሽቦርዴ ሂድ",
+    "sectionSummary": "ማጠቃለያ",
+    "sectionSurvivor": "የተጋሩ የተረፊዋ ዝርዝሮች",
+    "sectionIncident": "የክስተቱ ዝርዝሮች",
+    "sectionSupport": "የተጠየቀ ድጋፍ",
+    "sectionUrgency": "አስቸኳይነት",
+    "sectionStatement": "ተጨማሪ መግለጫ",
+    "sectionLegal": "ተዛማጅ የሕግ ማጣቀሻዎች",
+    "legalDisclaimer": "አጠቃላይ የሕግ መረጃ እንጂ የሕግ ምክር አይደለም።"
+  },
+  "connect": {
+    "title": "የ{{category}} አገልግሎቶች",
+    "subtitle": "ከሁኔታዎ ጋር የተዛመዱ የተረጋገጡ አቅራቢዎች። እስኪፈቅዱ ድረስ ምንም አይጋራም።",
+    "filters": "ማጣሪያዎች",
+    "filterRegion": "ክልል",
+    "filterLanguage": "ቋንቋ",
+    "filterOpenNow": "አሁን ክፍት",
+    "filterVolunteer": "በጎ ፈቃደኛ",
+    "any": "ማንኛውም",
+    "noResults": "ከእነዚህ ማጣሪያዎች ጋር የሚዛመድ አቅራቢ የለም።"
+  },
+  "provider": {
+    "volunteer": "በጎ ፈቃደኛ",
+    "openNow": "አሁን ክፍት",
+    "closedNow": "አሁን ዝግ",
+    "hours": "የሥራ ሰዓታት",
+    "languages": "ቋንቋዎች",
+    "howToConnect": "እንዴት እንደሚገናኙ",
+    "website": "ድረ-ገጽ",
+    "phone": "ስልክ",
+    "email": "ኢሜይል",
+    "inPerson": "በአካል",
+    "connect": "ተገናኝ",
+    "whyMatch": "ለምን ተዛመደ",
+    "closed": "ዝግ"
+  },
+  "consent": {
+    "title": "ከ{{provider}} ጋር ይጋራ?",
+    "who": "ማን ይቀበላል",
+    "what": "ምን ይጋራል",
+    "why": "ለምን",
+    "whyText": "ይህ አቅራቢ ሁኔታዎን እንዲረዳ እና ስለ ድጋፍ እንዲያገኝዎ።",
+    "rights": "አሁን መከልከል ይችላሉ፣ እና በኋላ ከዳሽቦርድዎ ፈቃድዎን ማንሳት ይችላሉ። ፈቃድ ማንሳት አቅራቢው አስቀድሞ ያየውን አይሰርዝም።",
+    "agree": "እፈቅዳለሁ",
+    "decline": "አይ፣ ተመለስ"
+  },
+  "preview": {
+    "title": "የሪፈራል ጥቅል ቅድመ እይታ",
+    "intro": "የሚላከው በትክክል ይህ ነው። ማጋራት የማይፈልጉትን አማራጭ መስኮች ምልክት ያንሱ።",
+    "mode": "የአላላክ ዘዴ",
+    "modePARTNER_DASHBOARD": "የአጋር ዳሽቦርድ – አቅራቢው በመድረኩ ላይ በደህንነት ይቀበላል።",
+    "modeMANUAL": "በእጅ የሚደረግ ሪፈራል – የSafeBridge ቡድን በአቅራቢው በተረጋገጠ መንገድ ያደርሰዋል።",
+    "send": "ላክ",
+    "withheld": "በእርስዎ የተከለከለ"
+  },
+  "referralDetail": {
+    "title": "ሪፈራል",
+    "status": "ሁኔታ",
+    "timeline": "ዝማኔዎች",
+    "withdraw": "ፈቃድ አንሳ",
+    "withdrawNote": "ፈቃድ ማንሳት የአቅራቢውን መዳረሻ ያቆማል። አስቀድመው ያዩትን አይሰርዝም።",
+    "sentTo": "የተላከለት"
+  },
+  "partnerReg": {
+    "title": "እንደ አጋር ይመዝገቡ",
+    "subtitle": "ማመልከቻዎች በSafeBridge ቡድን ይገመገማሉ። እስኪረጋገጡ ድረስ አይዘረዘሩም።",
+    "orgTab": "ድርጅት",
+    "indTab": "ግለሰብ ባለሙያ",
+    "name": "ስም",
+    "categories": "የአገልግሎት ዘርፎች",
+    "description": "መግለጫ",
+    "region": "ክልል",
+    "city": "ከተማ",
+    "addressNote": "የአድራሻ ማስታወሻ",
+    "website": "ድረ-ገጽ",
+    "phone": "ስልክ",
+    "email": "የሕዝብ ኢሜይል",
+    "inPerson": "የአካል ዝርዝሮች",
+    "workingHours": "የሥራ ሰዓታት",
+    "languages": "ቋንቋዎች",
+    "issueTypes": "የሚያገለግሏቸው የጉዳይ ዓይነቶች",
+    "volunteer": "አገልግሎት በበጎ ፈቃደኝነት ይሰጣሉ?",
+    "intakeRequirements": "የመቀበያ መስፈርቶች",
+    "intakeHelp": "ከሪፈራል የሚፈልጉት መረጃ (የሕግ ማጠቃለያዎችን ለማዘጋጀት ያገለግላል)።",
+    "contactName": "የአገናኝ ሰው ስም",
+    "contactEmail": "የአገናኝ ሰው ኢሜይል",
+    "password": "የይለፍ ቃል",
+    "document": "የሙያ ወይም የምዝገባ ሰነድ",
+    "documentHelp": "PDF፣ JPG ወይም PNG፣ እስከ 5 MB።",
+    "submit": "ማመልከቻ አስገባ",
+    "submittedTitle": "የማመልከቻ ቅድመ እይታ ገብቷል",
+    "submittedBody": "በቀጥታ መድረኩ ላይ ማመልከቻዎ አሁን ግምገማ በመጠባበቅ ላይ ይሆን ነበር።"
+  },
+  "partner": {
+    "inboxTitle": "የሪፈራል መቀበያ",
+    "filterStatus": "ሁኔታ",
+    "all": "ሁሉም",
+    "received": "የደረሰው {{date}}",
+    "open": "ክፈት",
+    "listing": "የእኔ ዝርዝር",
+    "detailTitle": "ሪፈራል",
+    "package": "የተፈቀደ የሪፈራል ጥቅል",
+    "brief": "የሕግ ሪፈራል ማጠቃለያ",
+    "actions": "ሁኔታ አዘምን",
+    "message": "ለተረፊዋ መልዕክት (አማራጭ)",
+    "messageHelp": "ገለልተኛ ቃላት ይጠቀሙ። በተረፊዋ ዳሽቦርድ ውስጥ ይታያል።",
+    "markRECEIVED": "ደርሷል",
+    "markIN_REVIEW": "እየታየ ነው",
+    "markSUPPORT_ARRANGED": "ድጋፍ ተዘጋጅቷል",
+    "markUNABLE_TO_ASSIST": "መርዳት አልተቻለም",
+    "markCLOSED": "ተዘግቷል",
+    "withdrawn": "በተረፊዋ ተነስቷል",
+    "withdrawnBody": "ተረፊዋ ፈቃዷን አንስታለች። የሪፈራሉ ይዘት ከአሁን በኋላ አይገኝም።",
+    "listingTitle": "ዝርዝሬን አስተካክል",
+    "listingSave": "ዝርዝሩን አስቀምጥ",
+    "availability": "አሁን ሪፈራሎችን እየተቀበለ ነው"
+  },
+  "admin": {
+    "queueTitle": "የማረጋገጫ ወረፋ",
+    "manualTitle": "በእጅ የሪፈራል ዴስክ",
+    "applicant": "አመልካች",
+    "submitted": "የገባው {{date}}",
+    "document": "የተሰቀለ ሰነድ",
+    "viewDocument": "ሰነዱን ይመልከቱ",
+    "approve": "አጽድቅ",
+    "reject": "ውድቅ አድርግ",
+    "rejectReason": "ውድቅ የተደረገበት ምክንያት",
+    "agreementRecorded": "ስምምነት ተመዝግቧል",
+    "submissionMode": "የአላላክ ዘዴ",
+    "printPackage": "ሊታተም የሚችል ጥቅል ክፈት",
+    "markDelivered": "በእጅ እንደደረሰ ምልክት አድርግ",
+    "deliveryChannel": "የተረጋገጠ መንገድ",
+    "noPending": "በመጠባበቅ ላይ ያለ ነገር የለም።"
+  },
+  "errors": {
+    "required": "ይህ መስክ አስፈላጊ ነው።",
+    "tooLong": "ይህ በጣም ረጅም ነው።",
+    "invalid": "እባክዎ ይህን እሴት ያረጋግጡ።",
+    "aliasFormat": "ፊደላትን፣ ቁጥሮችን፣ ክፍተትን፣ ነጥብን፣ ሰረዝን ወይም አንደርስኮርን ይጠቀሙ (2–40 ቁምፊዎች)።",
+    "passcodeShort": "የይለፍ ኮዱ ቢያንስ 6 ቁምፊዎች መሆን አለበት።",
+    "chooseOne": "እባክዎ አንድ አማራጭ ይምረጡ።"
+  }
+}

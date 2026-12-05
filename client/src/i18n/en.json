@@ -1,0 +1,640 @@
+{
+  "app": {
+    "name": "SafeBridge",
+    "tagline": "Safe, confidential support for women and girls in Ethiopia"
+  },
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "archive": "Archive",
+    "restore": "Restore",
+    "close": "Close",
+    "continue": "Continue",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "optional": "Optional",
+    "required": "Required",
+    "yes": "Yes",
+    "no": "No",
+    "notProvided": "Not provided",
+    "withheld": "Withheld by you",
+    "sample": "Sample data – preview only",
+    "laterPhase": "Available in a later phase of this prototype.",
+    "errorGeneric": "Something went wrong. Please try again.",
+    "selectPlaceholder": "Choose…",
+    "home": "Home",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This page does not exist.",
+    "goHome": "Go to the home page"
+  },
+  "topbar": {
+    "skip": "Skip to main content",
+    "language": "Language",
+    "voice": "Voice",
+    "voiceTitle": "Read-aloud voice",
+    "voiceAmharic": "Amharic voice",
+    "voiceEnglish": "English voice",
+    "voiceMekdes": "Mekdes (default)",
+    "voiceAmeha": "Ameha",
+    "voiceEnglishConfigured": "Configured English voice",
+    "quickExit": "Quick Exit",
+    "quickExitTooltip": "Leaves this site immediately and clears its data in this browser. It cannot guarantee removal of all browser traces, such as history.",
+    "openDashboard": "Open My Dashboard",
+    "partnerArea": "Partner Dashboard",
+    "adminArea": "Admin Console"
+  },
+  "prototype": {
+    "notice": "Prototype – use fictional information only.",
+    "ai": "This prototype uses AI for some optional features."
+  },
+  "landing": {
+    "heroTitle": "A safe bridge to the support you need",
+    "heroSubtitle": "Report what happened confidentially, and connect with trusted legal, healthcare, psychosocial and protection services – only when you choose.",
+    "getStarted": "Get Started",
+    "signIn": "I already have a Safe Account",
+    "capabilitiesTitle": "What you can do here",
+    "cap1Title": "Confidential GBV reporting",
+    "cap1Desc": "Record what happened in your own words and prepare a referral for legal support. Nothing is sent without your consent.",
+    "cap2Title": "Connect to legal, healthcare, psychosocial and protection services",
+    "cap2Desc": "See verified organizations and professionals near you, how to reach them, and when they are open.",
+    "cap3Title": "AI-powered guidance on where and how to seek help",
+    "cap3Desc": "Ask the Help Assistant anything about the platform or where to find help, in Amharic or English.",
+    "howTitle": "How it works",
+    "how1Title": "Create a Safe Account",
+    "how1Desc": "Just an alias and a passcode. No phone number or email.",
+    "how2Title": "Tell us what you need",
+    "how2Desc": "A short profile and the issue you want help with. Withhold anything you prefer.",
+    "how3Title": "Choose a service",
+    "how3Desc": "Reporting with legal support, healthcare, psychosocial support or protection.",
+    "how4Title": "You decide what is shared",
+    "how4Desc": "Preview exactly what an organization will receive, consent, and track responses.",
+    "privacyTitle": "Your privacy and safety come first",
+    "privacyConsentTitle": "Consent first",
+    "privacyConsentDesc": "Nothing is shared with any organization unless you say yes. You can withdraw later.",
+    "privacyMinimumTitle": "Minimum sharing",
+    "privacyMinimumDesc": "Only what a service needs is shared. Any field you mark Withhold is never sent.",
+    "privacyExitTitle": "Quick Exit",
+    "privacyExitDesc": "One tap leaves the site and clears its data in this browser.",
+    "privacyHonestTitle": "Honest about limits",
+    "privacyHonestDesc": "Your details are stored encrypted. We never promise absolute anonymity, and we explain who can see what.",
+    "partnerTitle": "Are you an organization or professional offering support?",
+    "partnerDesc": "Join as a verified partner to receive consented referrals securely.",
+    "partnerCta": "Register as a partner or professional",
+    "partnerSignIn": "Partner sign in",
+    "footer": "SafeBridge Ethiopia – hackathon prototype. Not an emergency service."
+  },
+  "auth": {
+    "title": "Your Safe Account",
+    "subtitle": "A Safe Account keeps your information private. You only need an alias and a passcode.",
+    "createTab": "Create a Safe Account",
+    "signInTab": "Sign in",
+    "alias": "Alias",
+    "aliasHelp": "A name shown on the platform. Do not use your legal name.",
+    "passcode": "Passcode",
+    "passcodeHelp": "At least 6 characters. Keep it somewhere safe – it cannot be recovered without email or phone.",
+    "passcodeConfirm": "Repeat passcode",
+    "passcodeConfirmHelp": "Type the same passcode again.",
+    "passcodeMismatch": "The passcodes do not match.",
+    "language": "Preferred language",
+    "languageHelp": "The language you want to use on the platform.",
+    "create": "Create Safe Account",
+    "signIn": "Sign in",
+    "aliasTaken": "This alias is already in use. Please choose another.",
+    "invalid": "The alias or passcode is not correct.",
+    "privacyNote": "We do not ask for your phone number or email. Your details are stored encrypted."
+  },
+  "staffLogin": {
+    "partnerTitle": "Partner sign in",
+    "partnerSubtitle": "For staff of verified organizations and verified individual professionals.",
+    "adminTitle": "Admin sign in",
+    "adminSubtitle": "For platform operators only.",
+    "email": "Email",
+    "emailHelp": "The email address registered for your account.",
+    "password": "Password",
+    "passwordHelp": "Your account password.",
+    "signIn": "Sign in",
+    "invalid": "The email or password is not correct.",
+    "wrongRole": "This account cannot open this area.",
+    "registerPrompt": "Not a partner yet?"
+  },
+  "onboarding": {
+    "title": "Set up your space",
+    "stepProfile": "Profile",
+    "stepIssue": "Case Issue",
+    "stepReview": "Review",
+    "stepOf": "Step {{current}} of {{total}}",
+    "profileIntro": "These details are reused wherever you need them, so you only enter them once. Only alias, language and region are required.",
+    "issueIntro": "Record one incident or concern. You can add more later. Required: type of violence, what happened, and whether it is ongoing.",
+    "savedIssues": "Case Issues you have added",
+    "addAnother": "Add another Case Issue",
+    "saveIssue": "Save Case Issue",
+    "issueSaved": "Case Issue saved.",
+    "reviewIntro": "Check your details. Fields marked “Withheld by you” are never shared with organizations, documents or AI.",
+    "finish": "Finish and go to services",
+    "needIssue": "Please add at least one Case Issue to continue."
+  },
+  "fields": {
+    "profile": {
+      "alias": {
+        "label": "Alias",
+        "help": "A name shown on the platform. Not your legal name."
+      },
+      "preferredLanguage": {
+        "label": "Preferred language",
+        "help": "The language you want to use: Amharic or English."
+      },
+      "region": {
+        "label": "Region",
+        "help": "The region where you are now. This helps find services near you."
+      },
+      "city": {
+        "label": "City or town",
+        "help": "Optional. Helps find the closest services."
+      },
+      "fullName": {
+        "label": "Full name",
+        "help": "Optional. Only add it if you want organizations to know it."
+      },
+      "ageRange": {
+        "label": "Age range",
+        "help": "Optional. Some services are specific to age groups."
+      },
+      "safeContactMethod": {
+        "label": "Safe way to contact you",
+        "help": "Optional. How an organization could safely reach you, if at all."
+      },
+      "safeContactDetail": {
+        "label": "Safe contact detail",
+        "help": "Optional. The number, email or safe place to use for the method above."
+      },
+      "safeContactTime": {
+        "label": "Safe time to contact you",
+        "help": "Optional. For example: weekday mornings only."
+      },
+      "accessibilityNeeds": {
+        "label": "Accessibility needs",
+        "help": "Optional. Helps organizations support you better."
+      },
+      "supportNeeds": {
+        "label": "Services I may need",
+        "help": "Optional. Helps us show you the right options first."
+      }
+    },
+    "issue": {
+      "issueType": {
+        "label": "Type of violence",
+        "help": "Choose the closest type. You can choose “Other”."
+      },
+      "narrative": {
+        "label": "What happened",
+        "help": "Describe it in your own words, as much or as little as you want."
+      },
+      "occurredOn": {
+        "label": "Date it happened",
+        "help": "Optional. Leave empty if you are not sure."
+      },
+      "occurredPeriodNote": {
+        "label": "Or an approximate period",
+        "help": "Optional. For example: “around last March” or “over the past year”."
+      },
+      "isOngoing": {
+        "label": "Is it still happening?",
+        "help": "Tell us if the situation is ongoing, so we can show urgent safety information."
+      },
+      "incidentRegion": {
+        "label": "Region where it happened",
+        "help": "Optional."
+      },
+      "incidentCity": {
+        "label": "City or town where it happened",
+        "help": "Optional."
+      },
+      "incidentPlaceNote": {
+        "label": "Place note",
+        "help": "Optional. For example: at home, at work, online."
+      },
+      "perpetratorRelationship": {
+        "label": "Relationship to the person who harmed you",
+        "help": "Optional."
+      },
+      "perpetratorDetails": {
+        "label": "Details about that person",
+        "help": "Optional. Only what you feel safe sharing."
+      },
+      "healthConcern": {
+        "label": "Do you have a health concern now?",
+        "help": "Optional. For example an injury or pain."
+      },
+      "healthConcernNote": {
+        "label": "Health concern note",
+        "help": "Optional. A few words about it."
+      },
+      "previousReport": {
+        "label": "Have you reported this before?",
+        "help": "Optional."
+      },
+      "previousReportNote": {
+        "label": "Previous report note",
+        "help": "Optional. Where or when you reported it."
+      },
+      "witnessesNote": {
+        "label": "Witnesses",
+        "help": "Optional. Anyone who saw or knows what happened."
+      },
+      "desiredOutcomes": {
+        "label": "What help you want",
+        "help": "Optional. Choose all that apply."
+      }
+    }
+  },
+  "options": {
+    "language": {
+      "am": "አማርኛ (Amharic)",
+      "en": "English"
+    },
+    "region": {
+      "ADDIS_ABABA": "Addis Ababa",
+      "AFAR": "Afar",
+      "AMHARA": "Amhara",
+      "BENISHANGUL_GUMUZ": "Benishangul-Gumuz",
+      "CENTRAL_ETHIOPIA": "Central Ethiopia",
+      "DIRE_DAWA": "Dire Dawa",
+      "GAMBELA": "Gambela",
+      "HARARI": "Harari",
+      "OROMIA": "Oromia",
+      "SIDAMA": "Sidama",
+      "SOMALI": "Somali",
+      "SOUTH_ETHIOPIA": "South Ethiopia",
+      "SOUTH_WEST_ETHIOPIA": "South West Ethiopia Peoples",
+      "TIGRAY": "Tigray"
+    },
+    "ageRange": {
+      "UNDER_18": "Under 18",
+      "AGE_18_24": "18–24",
+      "AGE_25_34": "25–34",
+      "AGE_35_44": "35–44",
+      "AGE_45_54": "45–54",
+      "AGE_55_PLUS": "55 or older"
+    },
+    "safeContactMethod": {
+      "NONE": "Do not contact me",
+      "PHONE": "Phone call",
+      "SMS": "SMS",
+      "EMAIL": "Email",
+      "IN_PERSON": "In person at a safe place"
+    },
+    "accessibilityNeed": {
+      "VISION": "Vision",
+      "HEARING": "Hearing",
+      "MOBILITY": "Mobility",
+      "COGNITIVE": "Cognitive",
+      "SPEECH": "Speech",
+      "LOW_LITERACY": "Low literacy"
+    },
+    "serviceCategory": {
+      "LEGAL": "Legal",
+      "HEALTHCARE": "Healthcare",
+      "PSYCHOSOCIAL": "Psychosocial",
+      "PROTECTION": "Protection"
+    },
+    "issueType": {
+      "PHYSICAL": "Physical",
+      "SEXUAL": "Sexual",
+      "PSYCHOLOGICAL": "Psychological",
+      "ECONOMIC": "Economic",
+      "HARMFUL_TRADITIONAL_PRACTICE": "Harmful traditional practice",
+      "ONLINE_ABUSE": "Online abuse",
+      "OTHER": "Other"
+    },
+    "perpetratorRelationship": {
+      "INTIMATE_PARTNER": "Current partner or spouse",
+      "FORMER_PARTNER": "Former partner or spouse",
+      "FAMILY_MEMBER": "Family member",
+      "ACQUAINTANCE": "Someone I know",
+      "EMPLOYER_OR_COLLEAGUE": "Employer or colleague",
+      "AUTHORITY_FIGURE": "Person in authority",
+      "STRANGER": "Stranger",
+      "OTHER": "Other",
+      "PREFER_NOT_TO_SAY": "Prefer not to say"
+    },
+    "previousReport": {
+      "NONE": "No",
+      "POLICE": "Yes, to the police",
+      "OTHER": "Yes, somewhere else"
+    },
+    "desiredOutcome": {
+      "SAFETY": "To be safe",
+      "MEDICAL_CARE": "Medical care",
+      "COUNSELLING": "Someone to talk to",
+      "LEGAL_ADVICE_OR_ACTION": "Legal help",
+      "SHELTER": "A safe place to stay",
+      "INFORMATION_ONLY": "Information only",
+      "OTHER": "Other"
+    },
+    "providerType": {
+      "ORGANIZATION": "Organization",
+      "INDIVIDUAL": "Individual professional"
+    }
+  },
+  "withhold": {
+    "share": "Share",
+    "withhold": "Withhold",
+    "aria": "Withhold “{{field}}” from referrals, documents and AI",
+    "hint": "Withheld fields are kept in your account but never shared."
+  },
+  "urgent": {
+    "title": "Your safety matters right now",
+    "body": "If you are in immediate danger, try to get to a safe place and contact emergency help. SafeBridge cannot send emergency services.",
+    "contactsTitle": "Emergency contacts",
+    "noContacts": "Verified emergency contacts are being confirmed by the team and will appear here.",
+    "call": "Call {{number}}"
+  },
+  "voice": {
+    "mic": "Speak into “{{field}}”",
+    "readBack": "Read “{{field}}” aloud",
+    "readLabel": "Read the label and help for “{{field}}”",
+    "ask": "Ask the Help Assistant about “{{field}}”"
+  },
+  "assistant": {
+    "open": "Help Assistant",
+    "title": "Help Assistant",
+    "intro": "Hi, I can explain any field, how this platform works, and where to find help. I give general information, not legal advice or diagnosis.",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "mic": "Speak your question",
+    "readAloud": "Read this reply aloud",
+    "historyNote": "Chat history stays in this browser only.",
+    "askingAbout": "Asking about: {{field}}",
+    "mockReply": "This is a preview of the Help Assistant. Live answers arrive in a later phase of this prototype.",
+    "chipHowWorks": "How does this platform work?",
+    "chipShared": "What is shared with organizations?",
+    "chipWithhold": "What does Withhold mean?",
+    "chipWhereHelp": "Where can I get help near me?",
+    "chipQuickExit": "What does Quick Exit do?"
+  },
+  "services": {
+    "title": "Service Hub",
+    "subtitle": "Choose what you need. Nothing is shared without your consent.",
+    "reportTitle": "Confidential GBV Reporting",
+    "reportDesc": "Prepare a confidential report and, if you want, a referral document for a legal-aid organization.",
+    "healthTitle": "Healthcare",
+    "healthDesc": "Find verified health services and choose whether to send them a referral.",
+    "psychTitle": "Psychosocial Support",
+    "psychDesc": "Find counsellors and support groups, and choose whether to send them a referral.",
+    "protectionTitle": "Protection Services",
+    "protectionDesc": "Find safety planning and safe-place services, and choose whether to send them a referral.",
+    "open": "Open",
+    "consentNote": "Nothing is shared without your consent."
+  },
+  "dashboard": {
+    "title": "My Dashboard",
+    "greeting": "Welcome, {{alias}}",
+    "intro": "Manage your profile, Case Issues and privacy choices here.",
+    "goServices": "Go to Service Hub",
+    "profileTitle": "My profile",
+    "profileSaved": "Profile saved.",
+    "anonymityTitle": "Anonymity preferences",
+    "anonymityIntro": "Choose which optional identifying fields to withhold. Withheld fields are never included in referrals, documents or AI context.",
+    "withholdAll": "Withhold all optional identifying fields",
+    "shareAll": "Share all optional fields",
+    "anonymitySaved": "Anonymity preferences saved.",
+    "issuesTitle": "My Case Issues",
+    "addIssue": "Add a Case Issue",
+    "noIssues": "You have no Case Issues yet.",
+    "showArchived": "Show archived",
+    "archived": "Archived",
+    "active": "Active",
+    "ongoing": "Ongoing",
+    "recorded": "Recorded {{date}}",
+    "editIssue": "Edit Case Issue",
+    "newIssue": "New Case Issue",
+    "issueSaved": "Case Issue saved.",
+    "issueArchived": "Case Issue archived.",
+    "issueRestored": "Case Issue restored.",
+    "deleteIssueTitle": "Delete this Case Issue?",
+    "deleteIssueBody": "This permanently deletes the Case Issue and any reports linked to it from your account. It cannot be undone. Organizations that already received a referral keep the copy they were sent.",
+    "deleteIssueConfirm": "Delete permanently",
+    "issueDeleted": "Case Issue deleted.",
+    "reportsTitle": "My reports",
+    "noReports": "You have no reports yet. Reports you save as drafts or send will appear here.",
+    "referralsTitle": "My referrals",
+    "noReferrals": "You have not sent any referrals yet. When you do, their status and any responses appear here.",
+    "latestResponse": "Latest response",
+    "view": "View",
+    "accountTitle": "Delete my account",
+    "accountBody": "Permanently delete your Safe Account, profile, Case Issues, reports and referral records.",
+    "deleteAccount": "Delete my account and data",
+    "deleteAccountTitle": "Delete your account and all data?",
+    "deleteAccountBody": "This permanently deletes everything in your Safe Account. It cannot be undone. Organizations that already received a referral keep the copy they were sent; deleting your account does not recall it.",
+    "deleteAccountConfirmLabel": "Type DELETE to confirm",
+    "deleteAccountConfirm": "Delete everything",
+    "privacyTitle": "What is stored and who can see it",
+    "privacyBody": "Your profile and Case Issues are stored encrypted. Only you can see them. Organizations only see what you consent to send them. Platform admins cannot read your Case Issues."
+  },
+  "reportStatus": {
+    "DRAFT": "Draft",
+    "READY": "Ready",
+    "REFERRED": "Referred"
+  },
+  "referralStatus": {
+    "SENT": "Sent",
+    "PENDING_MANUAL_DELIVERY": "Being delivered by the SafeBridge team",
+    "DELIVERED_MANUALLY": "Delivered by the SafeBridge team",
+    "RECEIVED": "Received",
+    "IN_REVIEW": "Being reviewed",
+    "SUPPORT_ARRANGED": "Support arranged",
+    "UNABLE_TO_ASSIST": "Unable to assist",
+    "CLOSED": "Closed",
+    "WITHDRAWN": "Withdrawn by you"
+  },
+  "report": {
+    "title": "Confidential GBV Reporting",
+    "step1": "Case Issue",
+    "step2": "Report details",
+    "step3": "Legal-aid organization",
+    "step4": "Referral document",
+    "step5": "Review and consent",
+    "step6": "Sent",
+    "chooseIssue": "Which Case Issue do you want to report?",
+    "addNewIssue": "Add a new Case Issue",
+    "purpose": "Purpose of the report",
+    "purposeHelp": "Choose all that apply.",
+    "purposeDOCUMENTATION": "Documentation",
+    "purposeLEGAL_COMPLAINT": "Legal complaint",
+    "purposePROTECTION_ORDER": "Protection order",
+    "purposeOTHER": "Other",
+    "evidence": "Evidence available (describe only)",
+    "evidenceHelp": "Describe any evidence, such as messages or medical records. Do not upload anything.",
+    "previousLegalAction": "Previous legal action",
+    "previousLegalActionHelp": "Any earlier case or court process.",
+    "urgency": "Urgency",
+    "urgencyHelp": "How soon do you need support?",
+    "urgencyLOW": "Not urgent",
+    "urgencyMEDIUM": "Within a few weeks",
+    "urgencyHIGH": "As soon as possible",
+    "additionalStatement": "Additional statement",
+    "additionalStatementHelp": "Anything else you want the organization to know.",
+    "requestLegal": "Request legal support?",
+    "requestLegalHelp": "If you choose No, the report is saved as a draft in My Dashboard.",
+    "saveDraft": "Save as draft",
+    "aiTab": "AI-Enhanced Brief",
+    "structuredTab": "Structured Original",
+    "aiUnavailableTitle": "The AI-Enhanced Brief is not available",
+    "aiUnavailableReason": "There is not enough information to organize the brief.",
+    "missing": "What is missing:",
+    "submitOwn": "Submit your own inputs, organized but not AI-enhanced?",
+    "useThisVersion": "Use this version",
+    "editInputs": "Go back and edit my inputs",
+    "simulateAiFail": "Preview: show the AI-unavailable state",
+    "simulateAiOk": "Preview: show the AI brief",
+    "sentTitle": "Your referral has been sent",
+    "sentBody": "You can follow its status in My Dashboard.",
+    "toDashboard": "Go to My Dashboard",
+    "sectionSummary": "Summary",
+    "sectionSurvivor": "Survivor details shared",
+    "sectionIncident": "Incident details",
+    "sectionSupport": "Support requested",
+    "sectionUrgency": "Urgency",
+    "sectionStatement": "Additional statement",
+    "sectionLegal": "Relevant legal references",
+    "legalDisclaimer": "General legal information, not legal advice."
+  },
+  "connect": {
+    "title": "{{category}} services",
+    "subtitle": "Verified providers matched to your situation. Nothing is shared until you consent.",
+    "filters": "Filters",
+    "filterRegion": "Region",
+    "filterLanguage": "Language",
+    "filterOpenNow": "Open now",
+    "filterVolunteer": "Volunteer",
+    "any": "Any",
+    "noResults": "No providers match these filters."
+  },
+  "provider": {
+    "volunteer": "Volunteer",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "hours": "Working hours",
+    "languages": "Languages",
+    "howToConnect": "How to connect",
+    "website": "Website",
+    "phone": "Phone",
+    "email": "Email",
+    "inPerson": "In person",
+    "connect": "Connect",
+    "whyMatch": "Why this match",
+    "closed": "Closed"
+  },
+  "consent": {
+    "title": "Share with {{provider}}?",
+    "who": "Who receives it",
+    "what": "What will be shared",
+    "why": "Why",
+    "whyText": "So that this provider can understand your situation and contact you about support.",
+    "rights": "You can decline now, and you can withdraw later from My Dashboard. Withdrawal cannot undo what the provider has already seen.",
+    "agree": "I consent",
+    "decline": "No, go back"
+  },
+  "preview": {
+    "title": "Referral Package preview",
+    "intro": "This is exactly what will be sent. Untick optional fields you do not want to share.",
+    "mode": "Mode of submission",
+    "modePARTNER_DASHBOARD": "Partner Dashboard – the provider receives it securely on the platform.",
+    "modeMANUAL": "Manual referral – the SafeBridge team delivers it through the provider’s confirmed channel.",
+    "send": "Send",
+    "withheld": "Withheld by you"
+  },
+  "referralDetail": {
+    "title": "Referral",
+    "status": "Status",
+    "timeline": "Updates",
+    "withdraw": "Withdraw consent",
+    "withdrawNote": "Withdrawing stops the provider’s access. It cannot undo what they have already seen.",
+    "sentTo": "Sent to"
+  },
+  "partnerReg": {
+    "title": "Register as a partner",
+    "subtitle": "Applications are reviewed by the SafeBridge team. You will not be listed until you are verified.",
+    "orgTab": "Organization",
+    "indTab": "Individual professional",
+    "name": "Name",
+    "categories": "Service categories",
+    "description": "Description",
+    "region": "Region",
+    "city": "City",
+    "addressNote": "Address note",
+    "website": "Website",
+    "phone": "Phone",
+    "email": "Public email",
+    "inPerson": "In-person details",
+    "workingHours": "Working hours",
+    "languages": "Languages",
+    "issueTypes": "Issue types served",
+    "volunteer": "Do you offer services as a volunteer?",
+    "intakeRequirements": "Intake requirements",
+    "intakeHelp": "What information you need from a referral (used to tailor legal briefs).",
+    "contactName": "Contact person name",
+    "contactEmail": "Contact person email",
+    "password": "Password",
+    "document": "Career or registration document",
+    "documentHelp": "PDF, JPG or PNG, up to 5 MB.",
+    "submit": "Submit application",
+    "submittedTitle": "Application preview submitted",
+    "submittedBody": "In the live platform your application would now be pending review."
+  },
+  "partner": {
+    "inboxTitle": "Referral inbox",
+    "filterStatus": "Status",
+    "all": "All",
+    "received": "Received {{date}}",
+    "open": "Open",
+    "listing": "My listing",
+    "detailTitle": "Referral",
+    "package": "Consented Referral Package",
+    "brief": "Legal Referral Brief",
+    "actions": "Update status",
+    "message": "Message to survivor (optional)",
+    "messageHelp": "Use neutral wording. It is shown in the survivor’s dashboard.",
+    "markRECEIVED": "Mark received",
+    "markIN_REVIEW": "In review",
+    "markSUPPORT_ARRANGED": "Support arranged",
+    "markUNABLE_TO_ASSIST": "Unable to assist",
+    "markCLOSED": "Closed",
+    "withdrawn": "Withdrawn by survivor",
+    "withdrawnBody": "The survivor has withdrawn consent. The referral content is no longer available.",
+    "listingTitle": "Edit my listing",
+    "listingSave": "Save listing",
+    "availability": "Currently accepting referrals"
+  },
+  "admin": {
+    "queueTitle": "Verification queue",
+    "manualTitle": "Manual Referral Desk",
+    "applicant": "Applicant",
+    "submitted": "Submitted {{date}}",
+    "document": "Uploaded document",
+    "viewDocument": "View document",
+    "approve": "Approve",
+    "reject": "Reject",
+    "rejectReason": "Reason for rejection",
+    "agreementRecorded": "Agreement recorded",
+    "submissionMode": "Submission mode",
+    "printPackage": "Open printable package",
+    "markDelivered": "Mark delivered manually",
+    "deliveryChannel": "Confirmed channel",
+    "noPending": "No pending items."
+  },
+  "errors": {
+    "required": "This field is required.",
+    "tooLong": "This is too long.",
+    "invalid": "Please check this value.",
+    "aliasFormat": "Use letters, numbers, spaces, dot, dash or underscore (2–40 characters).",
+    "passcodeShort": "The passcode must be at least 6 characters.",
+    "chooseOne": "Please choose one option."
+  }
+}

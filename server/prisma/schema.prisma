@@ -1,0 +1,325 @@
+// SafeBridge Ethiopia – data model (SDS §5)
+// Fields marked "encrypted" hold AES-256-GCM ciphertext (see src/lib/crypto.ts).
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SURVIVOR
+  PROVIDER_STAFF
+  ADMIN
+}
+
+enum Language {
+  am
+  en
+}
+
+enum ServiceCategory {
+  LEGAL
+  HEALTHCARE
+  PSYCHOSOCIAL
+  PROTECTION
+}
+
+enum AgeRange {
+  UNDER_18
+  AGE_18_24
+  AGE_25_34
+  AGE_35_44
+  AGE_45_54
+  AGE_55_PLUS
+}
+
+enum SafeContactMethod {
+  NONE
+  PHONE
+  SMS
+  EMAIL
+  IN_PERSON
+}
+
+enum AccessibilityNeed {
+  VISION
+  HEARING
+  MOBILITY
+  COGNITIVE
+  SPEECH
+  LOW_LITERACY
+}
+
+enum IssueType {
+  PHYSICAL
+  SEXUAL
+  PSYCHOLOGICAL
+  ECONOMIC
+  HARMFUL_TRADITIONAL_PRACTICE
+  ONLINE_ABUSE
+  OTHER
+}
+
+enum PreviousReport {
+  NONE
+  POLICE
+  OTHER
+}
+
+enum IssueStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+enum ReportPurpose {
+  DOCUMENTATION
+  LEGAL_COMPLAINT
+  PROTECTION_ORDER
+  OTHER
+}
+
+enum ReportStatus {
+  DRAFT
+  READY
+  REFERRED
+}
+
+enum ProviderType {
+  ORGANIZATION
+  INDIVIDUAL
+}
+
+enum SubmissionMode {
+  PARTNER_DASHBOARD
+  MANUAL
+}
+
+enum AgreementStatus {
+  NONE
+  RECORDED
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum BriefVersion {
+  NONE
+  AI_ENHANCED
+  STRUCTURED_ORIGINAL
+}
+
+enum ReferralStatus {
+  SENT
+  PENDING_MANUAL_DELIVERY
+  DELIVERED_MANUALLY
+  RECEIVED
+  IN_REVIEW
+  SUPPORT_ARRANGED
+  UNABLE_TO_ASSIST
+  CLOSED
+  WITHDRAWN
+}
+
+enum ConsentStatus {
+  GRANTED
+  WITHDRAWN
+}
+
+model User {
+  id                String    @id @default(uuid())
+  role              Role
+  alias             String    @unique
+  passwordHash      String
+  preferredLanguage Language  @default(en)
+  createdAt         DateTime  @default(now())
+  // Provider staff only
+  email             String?   @unique
+  providerId        String?
+  provider          Provider? @relation(fields: [providerId], references: [id], onDelete: SetNull)
+
+  profile         SurvivorProfile?
+  issues          CaseIssue[]
+  reports         Report[]
+  referrals       Referral[]
+  consents        ConsentRecord[]
+  referralUpdates ReferralUpdate[]
+}
+
+model SurvivorProfile {
+  userId            String              @id
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName          String? // encrypted
+  ageRange          AgeRange?
+  region            String?
+  city              String?
+  preferredLanguage Language            @default(en)
+  safeContactMethod SafeContactMethod?
+  safeContactDetail String? // encrypted
+  safeContactTime   String?
+  accessibilityNeeds AccessibilityNeed[]
+  supportNeeds      ServiceCategory[]
+  anonymity         Json                @default("{}")
+  updatedAt         DateTime            @updatedAt
+}
+
+model CaseIssue {
+  id                      String          @id @default(uuid())
+  userId                  String
+  user                    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  issueType               IssueType
+  occurredOn              DateTime?       @db.Date
+  occurredPeriodNote      String?
+  isOngoing               Boolean
+  incidentRegion          String?
+  incidentCity            String?
+  incidentPlaceNote       String? // encrypted
+  perpetratorRelationship String?
+  perpetratorDetails      String? // encrypted
+  narrative               String // encrypted
+  healthConcern           Boolean?
+  healthConcernNote       String? // encrypted
+  previousReport          PreviousReport?
+  previousReportNote      String? // encrypted
+  witnessesNote           String? // encrypted
+  desiredOutcomes         String[]
+  anonymity               Json            @default("{}")
+  status                  IssueStatus     @default(ACTIVE)
+  createdAt               DateTime        @default(now())
+  updatedAt               DateTime        @updatedAt
+
+  reports   Report[]
+  referrals Referral[]
+
+  @@index([userId])
+}
+
+model Report {
+  id                    String          @id @default(uuid())
+  userId                String
+  user                  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  issueId               String
+  issue                 CaseIssue       @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  purpose               ReportPurpose[]
+  evidenceAvailable     String[]
+  previousLegalAction   String? // encrypted
+  urgency               String?
+  additionalStatement   String? // encrypted
+  legalSupportRequested Boolean         @default(false)
+  status                ReportStatus    @default(DRAFT)
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  referrals Referral[]
+
+  @@index([userId])
+}
+
+model Provider {
+  id                 String             @id @default(uuid())
+  type               ProviderType
+  name               String
+  categories         ServiceCategory[]
+  description        String
+  region             String
+  city               String
+  addressNote        String?
+  lat                Float?
+  lng                Float?
+  contactChannels    Json // { website, phone, email, inPerson }
+  workingHours       Json // { mon: { open, close } | null, ... }
+  languages          Language[]
+  issueTypesServed   IssueType[]
+  legalFocus         String[]
+  intakeRequirements String?
+  isVolunteer        Boolean            @default(false)
+  submissionMode     SubmissionMode     @default(PARTNER_DASHBOARD)
+  agreementStatus    AgreementStatus    @default(NONE)
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedAt         DateTime?
+  createdAt          DateTime           @default(now())
+
+  staff     User[]
+  documents VerificationDocument[]
+  referrals Referral[]
+  consents  ConsentRecord[]
+}
+
+model VerificationDocument {
+  id         String   @id @default(uuid())
+  providerId String
+  provider   Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  fileName   String
+  storedPath String
+  mimeType   String
+  uploadedAt DateTime @default(now())
+}
+
+model Referral {
+  id             String          @id @default(uuid())
+  userId         String
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  providerId     String
+  provider       Provider        @relation(fields: [providerId], references: [id])
+  category       ServiceCategory
+  issueId        String
+  issue          CaseIssue       @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  reportId       String?
+  report         Report?         @relation(fields: [reportId], references: [id], onDelete: SetNull)
+  consentId      String          @unique
+  consent        ConsentRecord   @relation(fields: [consentId], references: [id])
+  submissionMode SubmissionMode
+  payload        String // encrypted JSON snapshot of the Referral Package
+  briefVersion   BriefVersion    @default(NONE)
+  status         ReferralStatus
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  updates ReferralUpdate[]
+
+  @@index([userId])
+  @@index([providerId])
+}
+
+model ConsentRecord {
+  id             String        @id @default(uuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  providerId     String
+  provider       Provider      @relation(fields: [providerId], references: [id])
+  fieldsShared   String[]
+  wordingVersion String
+  grantedAt      DateTime      @default(now())
+  withdrawnAt    DateTime?
+  status         ConsentStatus @default(GRANTED)
+
+  referral Referral?
+}
+
+model ReferralUpdate {
+  id                String         @id @default(uuid())
+  referralId        String
+  referral          Referral       @relation(fields: [referralId], references: [id], onDelete: Cascade)
+  actorUserId       String?
+  actor             User?          @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  status            ReferralStatus
+  messageToSurvivor String? // encrypted
+  createdAt         DateTime       @default(now())
+}
+
+// Never stores narratives or payloads.
+model AuditEvent {
+  id          String   @id @default(uuid())
+  actorUserId String?
+  action      String
+  entityType  String
+  entityId    String?
+  createdAt   DateTime @default(now())
+}

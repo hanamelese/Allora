@@ -1,0 +1,4 @@
+{
+  "_note": "TEAM: add ONLY numbers you have verified before the demo. Each entry: { \"name\": \"...\", \"number\": \"...\", \"description\": \"...\", \"verified\": true }. Entries without verified=true are never shown. Never add unverified numbers.",
+  "contacts": []
+}

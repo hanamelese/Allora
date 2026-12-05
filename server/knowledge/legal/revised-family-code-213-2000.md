@@ -1,0 +1,14 @@
+---
+id: revised-family-code-213-2000
+instrument: "Revised Family Code (Proclamation No. 213/2000)"
+article: ""
+summaryPlain: ""
+sourceUrl: ""
+status: NEEDS_VERIFICATION
+lastVerified: ""
+---
+
+TEAM: populate this entry from the official text only (Federal Negarit Gazette or another official source).
+Fill in the article reference, a plain-language summary and the source URL, confirm the provision is in
+force, then set `status: IN_FORCE` and `lastVerified`. Entries with `NEEDS_VERIFICATION` are never cited.
+Create one file per article you need.
