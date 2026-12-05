@@ -5,8 +5,8 @@ import { FlaskConical } from 'lucide-react';
 export function PrototypeNotice() {
   const { t } = useTranslation();
   return (
-    <div role="note" className="border-b border-warning/20 bg-warning-soft">
-      <p className="container flex items-center gap-2 py-2 text-sm font-medium text-warning">
+    <div role="note" className="container pt-3">
+      <p className="flex items-center gap-2 rounded-full border-[1.5px] border-warning/25 bg-warning-soft/90 px-4 py-2 text-sm font-medium text-warning">
         <FlaskConical className="size-4 shrink-0" aria-hidden />
         <span>
           {t('prototype.notice')} <span className="font-normal">{t('prototype.ai')}</span>

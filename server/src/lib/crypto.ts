@@ -47,3 +47,14 @@ export function decryptFields<T extends Rec>(obj: T, keys: readonly string[]): T
   }
   return out as T;
 }
+
+export const REPORT_ENCRYPTED = ['previousLegalAction', 'additionalStatement'] as const;
+
+/** Encrypts a JSON value (e.g. a Referral Package snapshot). */
+export function encryptJson(value: unknown): string {
+  return encryptField(JSON.stringify(value)) as string;
+}
+
+export function decryptJson<T>(stored: string): T {
+  return JSON.parse(decryptField(stored) as string) as T;
+}

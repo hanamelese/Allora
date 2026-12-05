@@ -1,13 +1,21 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, ApiError } from './api';
-import type { CaseIssue, Me, Profile, ReferralSummary } from './types';
-import type { IssueInput, ProfileInput } from '@shared/fields';
+import type {
+  CaseIssue, Me, PartnerReferralDetail, PartnerReferralRow, Profile, ProviderListing, ReferralDetail, ReferralSummary, Report,
+} from './types';
+import type { IssueInput, ProfileInput, ReportInput } from '@shared/fields';
+import type { AiBrief, BriefOptions, ReferralPackage } from '@shared/referral';
 
 export const keys = {
   me: ['me'] as const,
   profile: ['profile'] as const,
   issues: ['issues'] as const,
   referrals: ['referrals'] as const,
+  referral: (id: string) => ['referrals', id] as const,
+  report: (id: string) => ['reports', id] as const,
+  providers: (params: Record<string, string>) => ['providers', params] as const,
+  partnerReferrals: ['partner', 'referrals'] as const,
+  partnerReferral: (id: string) => ['partner', 'referrals', id] as const,
 };
 
 export function useMe() {
@@ -130,5 +138,112 @@ export function useDeleteAccount() {
       qc.clear();
       qc.setQueryData(keys.me, null);
     },
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Confidential GBV Reporting and referrals (Phase 2)
+// ---------------------------------------------------------------------------
+
+export function useReport(id: string | null) {
+  return useQuery({ queryKey: keys.report(id ?? ''), queryFn: () => api.get<Report>(`/reports/${id}`), enabled: !!id });
+}
+
+export function useSaveReport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: ReportInput & { id?: string | null }) =>
+      id ? api.put<Report>(`/reports/${id}`, body) : api.post<Report>('/reports', body),
+    onSuccess: (r) => {
+      qc.setQueryData(keys.report(r.id), r);
+      qc.invalidateQueries({ queryKey: keys.issues });
+    },
+  });
+}
+
+export function useProviders(params: Record<string, string>, enabled = true) {
+  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v));
+  return useQuery({
+    queryKey: keys.providers(clean),
+    queryFn: () => api.get<ProviderListing[]>(`/providers?${new URLSearchParams(clean).toString()}`),
+    enabled,
+  });
+}
+
+export function useGenerateBriefs() {
+  return useMutation({
+    mutationFn: ({ reportId, ...body }: { reportId: string; providerId: string; fieldsShared?: string[] }) =>
+      api.post<BriefOptions>(`/reports/${reportId}/briefs`, body),
+  });
+}
+
+export interface PreviewInput {
+  providerId: string;
+  category: string;
+  issueId: string;
+  reportId?: string;
+  fieldsShared?: string[];
+}
+
+export function usePreviewReferral() {
+  return useMutation({
+    mutationFn: (body: PreviewInput) =>
+      api.post<{ package: ReferralPackage; fieldsShared: string[]; wordingVersion: string }>('/referrals/preview', body),
+  });
+}
+
+export function useCreateReferral() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (
+      body: PreviewInput & {
+        fieldsShared: string[];
+        wordingVersion: string;
+        consent: true;
+        briefVersion: 'NONE' | 'AI_ENHANCED' | 'STRUCTURED_ORIGINAL';
+        aiBrief?: AiBrief;
+        briefToken?: string;
+      },
+    ) => api.post<{ id: string; status: string; submissionMode: string }>('/referrals', body),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: keys.referrals });
+      qc.invalidateQueries({ queryKey: keys.issues });
+    },
+  });
+}
+
+export function useReferral(id: string | undefined) {
+  return useQuery({ queryKey: keys.referral(id ?? ''), queryFn: () => api.get<ReferralDetail>(`/referrals/${id}`), enabled: !!id });
+}
+
+export function useWithdrawReferral() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.post<{ id: string; status: string }>(`/referrals/${id}/withdraw`),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.referrals }),
+  });
+}
+
+export function usePartnerReferrals(status: string) {
+  return useQuery({
+    queryKey: [...keys.partnerReferrals, status],
+    queryFn: () => api.get<PartnerReferralRow[]>(`/partner/referrals${status ? `?status=${status}` : ''}`),
+  });
+}
+
+export function usePartnerReferral(id: string | undefined) {
+  return useQuery({
+    queryKey: keys.partnerReferral(id ?? ''),
+    queryFn: () => api.get<PartnerReferralDetail>(`/partner/referrals/${id}`),
+    enabled: !!id,
+  });
+}
+
+export function usePartnerStatus() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: { id: string; status: string; messageToSurvivor?: string | null }) =>
+      api.post<{ id: string; status: string }>(`/partner/referrals/${id}/status`, body),
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.partnerReferrals }),
   });
 }

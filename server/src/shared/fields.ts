@@ -45,8 +45,19 @@ const optBool = z.preprocess(
   z.boolean().nullable().optional(),
 );
 
+/**
+ * Anonymity Preference map. Untouched toggles arrive as undefined (form controls register the key
+ * before a choice is made); they mean "not withheld", so they are dropped rather than rejected.
+ */
 export const anonymityMap = <K extends readonly [string, ...string[]]>(keys: K) =>
-  z.record(z.enum(keys), z.enum(ANONYMITY_VALUES));
+  z
+    .record(z.enum(keys), z.enum(ANONYMITY_VALUES).optional())
+    .transform(
+      (m) =>
+        Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined)) as Partial<
+          Record<K[number], (typeof ANONYMITY_VALUES)[number]>
+        >,
+    );
 
 export const aliasSchema = z
   .string()
@@ -103,4 +114,64 @@ export type IssueInput = z.infer<typeof issueInputSchema>;
 
 export const issueUpdateSchema = issueInputSchema.partial().extend({
   status: z.enum(['ACTIVE', 'ARCHIVED']).optional(),
+});
+
+// ---------------------------------------------------------------------------
+// Confidential GBV Reporting (SDS §7.4) and referrals (SDS §7.7)
+// ---------------------------------------------------------------------------
+
+export const REPORT_PURPOSES = ['DOCUMENTATION', 'LEGAL_COMPLAINT', 'PROTECTION_ORDER', 'OTHER'] as const;
+/** Evidence is described only (kinds), never uploaded. */
+export const EVIDENCE_TYPES = ['MEDICAL_RECORD', 'PHOTOS', 'MESSAGES', 'WITNESS', 'DOCUMENTS', 'OTHER'] as const;
+export const URGENCY_LEVELS = ['LOW', 'MEDIUM', 'HIGH'] as const;
+export const REFERRAL_STATUSES = [
+  'SENT', 'PENDING_MANUAL_DELIVERY', 'DELIVERED_MANUALLY', 'RECEIVED', 'IN_REVIEW',
+  'SUPPORT_ARRANGED', 'UNABLE_TO_ASSIST', 'CLOSED', 'WITHDRAWN',
+] as const;
+/** Status actions available to partner staff (SDS §7.6). */
+export const PARTNER_ACTIONS = ['RECEIVED', 'IN_REVIEW', 'SUPPORT_ARRANGED', 'UNABLE_TO_ASSIST', 'CLOSED'] as const;
+export const BRIEF_VERSIONS = ['NONE', 'AI_ENHANCED', 'STRUCTURED_ORIGINAL'] as const;
+/** Optional (untickable) Referral Package keys: the withholdable profile and issue fields. */
+export const OPTIONAL_PACKAGE_KEYS = [...PROFILE_WITHHOLDABLE, ...ISSUE_WITHHOLDABLE] as const;
+
+export const reportInputSchema = z.object({
+  issueId: z.string().uuid(),
+  purpose: z.array(z.enum(REPORT_PURPOSES)).default([]),
+  evidenceAvailable: z.array(z.enum(EVIDENCE_TYPES)).default([]),
+  previousLegalAction: optText(2000),
+  urgency: optEnum(URGENCY_LEVELS),
+  additionalStatement: optText(5000),
+  legalSupportRequested: z.preprocess((v) => (v === 'yes' ? true : v === 'no' ? false : v), z.boolean()),
+});
+export type ReportInput = z.infer<typeof reportInputSchema>;
+
+export const fieldsSharedSchema = z.array(z.enum(OPTIONAL_PACKAGE_KEYS)).max(OPTIONAL_PACKAGE_KEYS.length);
+
+export const briefRequestSchema = z.object({
+  providerId: z.string().uuid(),
+  /** Optional keys she keeps ticked; omitted means every non-withheld optional field. */
+  fieldsShared: fieldsSharedSchema.optional(),
+});
+
+export const referralPreviewSchema = z.object({
+  providerId: z.string().uuid(),
+  category: z.enum(SERVICE_CATEGORIES),
+  issueId: z.string().uuid(),
+  reportId: z.string().uuid().optional(),
+  fieldsShared: fieldsSharedSchema.optional(),
+});
+
+/** Explicit consent payload (SDS §7.7). `consent` must literally be true. */
+export const referralConsentSchema = referralPreviewSchema.extend({
+  fieldsShared: fieldsSharedSchema,
+  wordingVersion: z.string().min(1).max(40),
+  consent: z.literal(true),
+  briefVersion: z.enum(BRIEF_VERSIONS).default('NONE'),
+  aiBrief: z.unknown().optional(),
+  briefToken: z.string().max(200).optional(),
+});
+
+export const partnerStatusSchema = z.object({
+  status: z.enum(PARTNER_ACTIONS),
+  messageToSurvivor: optText(1000),
 });

@@ -2,36 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --radius-blob: 3.5rem; /* oversized corner on small screens */
+  --frost-border: 1.5px;
+}
+@media (min-width: 640px) {
+  :root {
+    --radius-blob: 5.5rem;
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-background font-body text-base text-foreground antialiased;
+    background-image:
+      radial-gradient(70% 50% at 50% 0%, rgba(255, 255, 255, 0.85), transparent 70%),
+      radial-gradient(60% 40% at 50% 100%, rgba(255, 255, 255, 0.5), transparent 70%);
+    background-attachment: fixed;
   }
   :lang(am) body,
   :lang(am) .font-heading,
   :lang(am) .font-body {
     font-family: 'Noto Sans Ethiopic', Inter, system-ui, sans-serif;
   }
-  h1, h2, h3, h4 {
-    @apply font-heading tracking-tight text-foreground;
+  h1,
+  h2 {
+    @apply font-heading font-light tracking-tight text-foreground;
+  }
+  h3,
+  h4 {
+    @apply font-heading font-medium tracking-tight text-foreground;
+  }
+  /* Ethiopic glyphs look thin and cramped at very light weights: one step heavier. */
+  :lang(am) h1,
+  :lang(am) h2 {
+    font-weight: 400;
+    letter-spacing: 0;
   }
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
   ::selection {
-    background: #e6f2f1;
+    background: #d9e1ee;
   }
 }
 
 @layer components {
-  .hero-gradient {
-    background:
-      radial-gradient(60% 80% at 15% 10%, rgba(15, 118, 110, 0.14), transparent 60%),
-      radial-gradient(50% 70% at 85% 20%, rgba(124, 111, 214, 0.14), transparent 60%),
-      radial-gradient(60% 60% at 60% 100%, rgba(244, 167, 185, 0.22), transparent 60%),
-      #fafaf7;
+  /* Frosted panel: near-white with thin blue-grey border and large soft shadow. */
+  .frost {
+    @apply bg-surface/90 shadow-frost;
+    border: var(--frost-border) solid theme('colors.border');
+    backdrop-filter: blur(8px);
+  }
+  /* Deeper dusty panel (hero, feature frames). */
+  .frost-deep {
+    background: linear-gradient(160deg, #d3dcea 0%, #bfcbdc 100%);
+    border: var(--frost-border) solid rgba(255, 255, 255, 0.65);
+    @apply shadow-frost;
+  }
+  /* Centered, small, wide letter-spaced, light uppercase section title. */
+  .section-title {
+    @apply text-center font-heading text-base font-light uppercase tracking-display text-foreground sm:text-lg;
+  }
+  :lang(am) .section-title {
+    @apply font-normal normal-case tracking-normal;
+  }
+  /* Pill bar (stat bar, chips). */
+  .pill-bar {
+    @apply rounded-full bg-panel/90 shadow-soft;
+    border: var(--frost-border) solid rgba(255, 255, 255, 0.7);
+  }
+  /* Gentle hover lift (disabled for reduced motion). */
+  .hover-lift {
+    @apply transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0;
   }
   .skip-link {
     @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-white;
@@ -39,8 +85,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

@@ -60,7 +60,7 @@ function RegistrationForm({ kind, onDone }: { kind: 'org' | 'ind'; onDone: () =>
         <legend className="text-base font-semibold">{t('partnerReg.workingHours')}</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {DAY_ORDER.map((d) => (
-            <div key={d} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2">
+            <div key={d} className="flex items-center gap-2 rounded-2xl border-[1.5px] border-border/80 px-3 py-2">
               <span className="w-24 shrink-0 text-sm font-medium">{dayName(d)}</span>
               <Input type="time" aria-label={`${dayName(d)} open`} className="min-h-10" defaultValue={d === 'sun' ? '' : '08:30'} />
               <span aria-hidden>–</span>
@@ -112,7 +112,7 @@ export default function PartnerRegister() {
             {done ? (
               <div className="py-8 text-center">
                 <CircleCheck className="mx-auto mb-4 size-14 text-success" aria-hidden />
-                <h2 className="text-2xl font-bold">{t('partnerReg.submittedTitle')}</h2>
+                <h2 className="text-2xl font-light">{t('partnerReg.submittedTitle')}</h2>
                 <p className="mt-2 text-muted-foreground">{t('partnerReg.submittedBody')}</p>
                 <Button className="mt-6" variant="outline" onClick={() => setDone(false)}>
                   {t('common.back')}

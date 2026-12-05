@@ -26,7 +26,7 @@ export function QuickExit() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button variant="danger" size="sm" onClick={exit} className="min-h-10">
+        <Button variant="secondary" size="sm" onClick={exit} className="min-h-11 px-5">
           <LogOut aria-hidden />
           {t('topbar.quickExit')}
         </Button>

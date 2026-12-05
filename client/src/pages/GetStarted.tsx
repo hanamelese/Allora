@@ -75,7 +75,7 @@ function CreateForm() {
         />
       </VoiceField>
       {serverError && (
-        <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 font-medium text-danger">
+        <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 font-medium text-danger">
           {serverError}
         </p>
       )}
@@ -116,7 +116,7 @@ function SignInForm() {
         <Input type="password" {...fieldAria('s-pass', undefined, e.passcode?.message)} autoComplete="current-password" {...form.register('passcode')} />
       </VoiceField>
       {serverError && (
-        <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 font-medium text-danger">
+        <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 font-medium text-danger">
           {serverError}
         </p>
       )}
@@ -142,7 +142,7 @@ export default function GetStarted() {
             <span className="mb-2 flex size-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
               <Lock className="size-7" aria-hidden />
             </span>
-            <h1 className="text-3xl font-bold">{t('auth.title')}</h1>
+            <h1 className="text-3xl font-light">{t('auth.title')}</h1>
             <p className="text-muted-foreground">{t('auth.subtitle')}</p>
           </CardHeader>
           <CardContent>

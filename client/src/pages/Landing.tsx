@@ -1,46 +1,28 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { ArrowRight, Bot, Building2, Eye, FileLock2, HeartHandshake, LogOut, ShieldCheck, Sparkles, UserRound, Waypoints, ListChecks } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Bot, Building2, Eye, FileLock2, HeartHandshake, ListChecks, LogOut, ShieldCheck, Sparkles, UserRound, Waypoints } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { ChromeBlob } from '@/components/GlassBlobs';
+import { Reveal } from '@/components/Reveal';
 import { useMe } from '@/lib/queries';
+import { cn } from '@/lib/utils';
+import heroImage from '@/assets/hero.jpg';
 
-function BridgeMotif() {
-  return (
-    <svg viewBox="0 0 600 220" className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full opacity-70" aria-hidden>
-      <defs>
-        <linearGradient id="arc" x1="0" x2="1">
-          <stop offset="0" stopColor="#0F766E" stopOpacity="0.55" />
-          <stop offset="0.55" stopColor="#7C6FD6" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#F4A7B9" stopOpacity="0.6" />
-        </linearGradient>
-        <radialGradient id="glow" cx="0.5" cy="0.4" r="0.5">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <ellipse cx="300" cy="70" rx="160" ry="70" fill="url(#glow)" />
-      <path d="M20 200 C 160 40, 440 40, 580 200" stroke="url(#arc)" strokeWidth="5" fill="none" strokeLinecap="round" />
-      <path d="M60 200 C 180 80, 420 80, 540 200" stroke="url(#arc)" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.6" />
-      {[100, 160, 220, 280, 340, 400, 460].map((x, i) => {
-        const y = 200 - Math.sin(((x - 20) / 560) * Math.PI) * 118;
-        return <line key={i} x1={x} y1={y} x2={x} y2={200} stroke="url(#arc)" strokeWidth="2" opacity="0.5" />;
-      })}
-    </svg>
-  );
-}
+/** Alternating oversized corner for staggered cards. */
+const blobCorner = (i: number) => (i % 2 === 0 ? 'rounded-tl-blob' : 'rounded-br-blob');
 
 export default function Landing() {
   const { t } = useTranslation();
+  const reduce = useReducedMotion();
   const { data: me } = useMe();
   const startHref = me?.role === 'SURVIVOR' ? (me.onboarded ? '/services' : '/onboarding') : '/get-started';
 
   const caps = [
-    { icon: FileLock2, title: t('landing.cap1Title'), desc: t('landing.cap1Desc'), tone: 'bg-primary-soft text-primary' },
-    { icon: HeartHandshake, title: t('landing.cap2Title'), desc: t('landing.cap2Desc'), tone: 'bg-rose-soft text-rose-dark' },
-    { icon: Bot, title: t('landing.cap3Title'), desc: t('landing.cap3Desc'), tone: 'bg-accent-soft text-accent-dark' },
+    { icon: FileLock2, title: t('landing.cap1Title'), desc: t('landing.cap1Desc') },
+    { icon: HeartHandshake, title: t('landing.cap2Title'), desc: t('landing.cap2Desc') },
+    { icon: Bot, title: t('landing.cap3Title'), desc: t('landing.cap3Desc') },
   ];
   const steps = [
     { icon: UserRound, title: t('landing.how1Title'), desc: t('landing.how1Desc') },
@@ -57,112 +39,185 @@ export default function Landing() {
 
   return (
     <Layout>
-      <section className="hero-gradient relative overflow-hidden">
-        <BridgeMotif />
-        <div className="container relative pb-28 pt-14 text-center sm:pb-36 sm:pt-20">
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="mx-auto max-w-3xl">
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface/80 px-4 py-1 text-sm font-medium text-primary-dark">
-              <ShieldCheck className="size-4" aria-hidden />
-              {t('app.tagline')}
-            </p>
-            <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl">{t('landing.heroTitle')}</h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground sm:text-xl">{t('landing.heroSubtitle')}</p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <Link to={startHref}>
-                  {t('landing.getStarted')}
-                  <ArrowRight aria-hidden />
-                </Link>
-              </Button>
-              {!me && (
-                <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-                  <Link to="/get-started?mode=signin">{t('landing.signIn')}</Link>
+      {/* Extra chrome blobs for the landing page edges. */}
+      <ChromeBlob variant={0} className="-left-24 top-24 w-52 opacity-90 lg:w-64" />
+      <ChromeBlob variant={2} className="-right-20 top-[115vh] w-44 opacity-80 lg:w-56" />
+
+      {/* Hero: one big rounded panel with a vertical side label and a huge light outlined wordmark. */}
+      <section className="container relative pt-6 sm:pt-10" aria-labelledby="hero-title">
+        <div className="frost-deep relative overflow-visible rounded-panel px-5 pb-10 pt-10 sm:px-10 sm:pb-14 lg:px-16 lg:pb-16 lg:pt-14">
+          <p
+            aria-hidden
+            className="absolute right-4 top-1/2 hidden max-h-[80%] -translate-y-1/2 overflow-hidden font-heading text-sm font-light uppercase tracking-display text-foreground/80 [writing-mode:vertical-rl] lg:block"
+          >
+            {t('app.tagline')}
+          </p>
+
+          <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:pr-10">
+            <div className="relative z-10 text-center lg:text-left">
+              <p className="mb-5 inline-flex items-center gap-2 rounded-full border-[1.5px] border-white/70 bg-surface/70 px-4 py-1.5 text-sm font-medium text-foreground lg:sr-only">
+                <ShieldCheck className="size-4" aria-hidden />
+                {t('app.tagline')}
+              </p>
+              <h1 id="hero-title" className="text-4xl font-light leading-[1.1] sm:text-5xl lg:text-6xl">
+                {t('landing.heroTitle')}
+              </h1>
+              <p className="mx-auto mt-6 max-w-xl text-lg text-foreground/85 lg:mx-0">{t('landing.heroSubtitle')}</p>
+              <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+                <Button asChild size="lg" className="w-full sm:w-auto">
+                  <Link to={startHref}>
+                    {t('landing.getStarted')}
+                    <ArrowRight aria-hidden />
+                  </Link>
                 </Button>
-              )}
+                {!me && (
+                  <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+                    <Link to="/get-started?mode=signin">{t('landing.signIn')}</Link>
+                  </Button>
+                )}
+              </div>
             </div>
-          </motion.div>
+
+            <div className="relative">
+              {/* Giant thin outlined wordmark behind the visual. Decorative. */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-heading text-[clamp(3rem,10vw,8.5rem)] font-extralight uppercase leading-none tracking-[0.08em] text-transparent [-webkit-text-stroke:1.5px_rgba(29,41,69,0.45)] lg:-top-16"
+              >
+                {t('app.name')}
+              </span>
+              {/* The artwork sits on plain white, so multiply blending drops the white into the panel colour and
+                  the illustration can break out past the panel edge without a fake cut-out. */}
+              <motion.div
+                initial={reduce ? false : { opacity: 0, y: 24, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 mx-auto w-full max-w-sm mix-blend-multiply sm:max-w-md lg:-mb-32 lg:-mr-6 lg:-mt-8 lg:max-w-none"
+              >
+                <img
+                  src={heroImage}
+                  alt=""
+                  width={736}
+                  height={736}
+                  decoding="async"
+                  className="relative aspect-square w-full object-contain"
+                />
+              </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="container py-14" aria-labelledby="caps-title">
-        <h2 id="caps-title" className="mb-8 text-center text-3xl font-bold">
+      {/* Floating pill bar: the three headline capabilities, centre item raised. */}
+      <section className="container relative z-20 -mt-6 lg:mt-12" aria-labelledby="caps-title">
+        <h2 id="caps-title" className="section-title mb-8 mt-14 lg:mt-24">
           {t('landing.capabilitiesTitle')}
         </h2>
-        <div className="grid gap-5 md:grid-cols-3">
-          {caps.map((c, i) => (
-            <motion.div key={c.title} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-              <Card className="h-full p-6">
-                <span className={`mb-4 flex size-12 items-center justify-center rounded-2xl ${c.tone}`}>
-                  <c.icon className="size-6" aria-hidden />
-                </span>
-                <h3 className="text-xl font-semibold">{c.title}</h3>
-                <p className="mt-2 text-muted-foreground">{c.desc}</p>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
+        <Reveal>
+          <ul className="pill-bar mx-auto grid max-w-5xl gap-2 rounded-[2.5rem] p-2 md:grid-cols-[1fr_1.2fr_1fr] md:items-center md:rounded-full md:p-3">
+            {caps.map((c, i) => {
+              const center = i === 1;
+              return (
+                <li
+                  key={c.title}
+                  className={cn(
+                    'flex flex-col items-center gap-2 px-5 py-5 text-center',
+                    center ? 'rounded-[2rem] bg-surface shadow-frost md:-my-6 md:rounded-[2.5rem] md:py-8' : 'rounded-[2rem]',
+                  )}
+                >
+                  <c.icon className={cn('size-6', center ? 'text-accent' : 'text-foreground')} aria-hidden />
+                  <h3 className={cn('font-heading leading-snug', center ? 'text-lg font-medium' : 'text-base font-medium')}>{c.title}</h3>
+                  <p className="text-sm text-foreground/80">{c.desc}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
       </section>
 
-      <section className="bg-surface py-14" aria-labelledby="how-title">
-        <div className="container">
-          <h2 id="how-title" className="mb-8 text-center text-3xl font-bold">
-            {t('landing.howTitle')}
-          </h2>
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((s, i) => (
-              <li key={s.title} className="relative rounded-2xl border border-border bg-background p-6">
-                <span className="absolute right-5 top-5 font-heading text-3xl font-extrabold text-primary/15" aria-hidden>
-                  {i + 1}
+      {/* How it works: staggered cards with one oversized corner. */}
+      <section className="container py-20 sm:py-28" aria-labelledby="how-title">
+        <h2 id="how-title" className="section-title mb-12">
+          {t('landing.howTitle')}
+        </h2>
+        <ol className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
+          {steps.map((s, i) => (
+            <li key={s.title} className={cn(i % 2 === 1 && 'sm:translate-y-10')}>
+              <Reveal delay={i * 0.06} className="h-full">
+                <div className={cn('hover-lift frost relative h-full rounded-card p-7 sm:p-9', blobCorner(i))}>
+                <span className="absolute right-7 top-6 font-heading text-4xl font-extralight text-muted-foreground" aria-hidden>
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <s.icon className="mb-3 size-7 text-primary" aria-hidden />
-                <h3 className="text-lg font-semibold">
+                <span className="mb-5 flex size-12 items-center justify-center rounded-full bg-panel text-foreground">
+                  <s.icon className="size-6" aria-hidden />
+                </span>
+                <h3 className="text-xl">
                   <span className="sr-only">{i + 1}. </span>
                   {s.title}
                 </h3>
-                <p className="mt-1 text-muted-foreground">{s.desc}</p>
+                <p className="mt-2 text-foreground/80">{s.desc}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Privacy and safety: centred text block with a dark pill button. */}
+      <section className="container pb-20 sm:pb-28" aria-labelledby="privacy-title">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <h2 id="privacy-title" className="section-title mb-10">
+            {t('landing.privacyTitle')}
+          </h2>
+          <ul className="grid gap-x-10 gap-y-8 text-left sm:grid-cols-2">
+            {privacy.map((p) => (
+              <li key={p.title} className="flex gap-4">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-border bg-surface">
+                  <p.icon className="size-5 text-foreground" aria-hidden />
+                </span>
+                <div>
+                  <h3 className="text-lg">{p.title}</h3>
+                  <p className="mt-1 text-foreground/80">{p.desc}</p>
+                </div>
               </li>
             ))}
-          </ol>
-        </div>
+          </ul>
+          <Button asChild size="lg" className="mt-12">
+            <Link to={startHref}>
+              {t('landing.getStarted')}
+              <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </Reveal>
       </section>
 
-      <section className="container py-14" aria-labelledby="privacy-title">
-        <h2 id="privacy-title" className="mb-8 text-center text-3xl font-bold">
-          {t('landing.privacyTitle')}
-        </h2>
-        <div className="grid gap-5 sm:grid-cols-2">
-          {privacy.map((p) => (
-            <div key={p.title} className="flex gap-4 rounded-2xl bg-primary-soft/60 p-6">
-              <p.icon className="size-7 shrink-0 text-primary" aria-hidden />
-              <div>
-                <h3 className="text-lg font-semibold">{p.title}</h3>
-                <p className="mt-1 text-muted-foreground">{p.desc}</p>
+      {/* Partner call-to-action: wide framed feature card. */}
+      <section className="container pb-16" aria-labelledby="partner-title">
+        <Reveal>
+          <div className="frost relative mx-auto max-w-5xl overflow-hidden rounded-panel p-2">
+            <div className="flex flex-col items-start gap-6 rounded-[2.4rem] border-[1.5px] border-border/60 bg-gradient-to-br from-surface to-panel-light p-8 md:flex-row md:items-center md:justify-between md:p-12">
+              <div className="flex gap-5">
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-primary text-white shadow-soft">
+                  <Building2 className="size-7" aria-hidden />
+                </span>
+                <div>
+                  <h2 id="partner-title" className="text-2xl sm:text-3xl">
+                    {t('landing.partnerTitle')}
+                  </h2>
+                  <p className="mt-2 text-foreground/80">{t('landing.partnerDesc')}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Button asChild size="lg">
+                  <Link to="/partner/register">{t('landing.partnerCta')}</Link>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link to="/partner/login">{t('landing.partnerSignIn')}</Link>
+                </Button>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="container pb-16" aria-labelledby="partner-title">
-        <Card className="flex flex-col items-start gap-5 bg-gradient-to-br from-surface to-accent-soft p-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex gap-4">
-            <Building2 className="size-10 shrink-0 text-accent-dark" aria-hidden />
-            <div>
-              <h2 id="partner-title" className="text-2xl font-bold">
-                {t('landing.partnerTitle')}
-              </h2>
-              <p className="mt-1 text-muted-foreground">{t('landing.partnerDesc')}</p>
-            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild variant="ai" size="lg">
-              <Link to="/partner/register">{t('landing.partnerCta')}</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/partner/login">{t('landing.partnerSignIn')}</Link>
-            </Button>
-          </div>
-        </Card>
+        </Reveal>
       </section>
     </Layout>
   );

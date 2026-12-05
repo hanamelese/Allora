@@ -5,6 +5,7 @@
     "tagline": "በኢትዮጵያ ላሉ ሴቶችና ልጃገረዶች ደህንነቱ የተጠበቀና ሚስጥራዊ ድጋፍ"
   },
   "common": {
+    "backToServices": "ወደ አገልግሎት ማዕከል ተመለስ",
     "next": "ቀጣይ",
     "back": "ተመለስ",
     "save": "አስቀምጥ",
@@ -341,6 +342,14 @@
     "providerType": {
       "ORGANIZATION": "ድርጅት",
       "INDIVIDUAL": "ግለሰብ ባለሙያ"
+    },
+    "evidence": {
+      "MEDICAL_RECORD": "የሕክምና መዝገብ",
+      "PHOTOS": "ፎቶዎች",
+      "MESSAGES": "መልእክቶች ወይም የጥሪ መዝገቦች",
+      "WITNESS": "ምስክር",
+      "DOCUMENTS": "ሌሎች ሰነዶች",
+      "OTHER": "ሌላ"
     }
   },
   "withhold": {
@@ -436,7 +445,8 @@
     "deleteAccountConfirmLabel": "ለማረጋገጥ DELETE ብለው ይጻፉ",
     "deleteAccountConfirm": "ሁሉንም አጥፋ",
     "privacyTitle": "ምን ይቀመጣል፣ ማን ማየት ይችላል",
-    "privacyBody": "መገለጫዎና የጉዳይ መዝገቦችዎ በምስጠራ ይቀመጣሉ። እርስዎ ብቻ ማየት ይችላሉ። ድርጅቶች የሚያዩት እንዲላክላቸው የፈቀዱትን ብቻ ነው። የመድረኩ አስተዳዳሪዎች የጉዳይ መዝገቦችዎን ማንበብ አይችሉም።"
+    "privacyBody": "መገለጫዎና የጉዳይ መዝገቦችዎ በምስጠራ ይቀመጣሉ። እርስዎ ብቻ ማየት ይችላሉ። ድርጅቶች የሚያዩት እንዲላክላቸው የፈቀዱትን ብቻ ነው። የመድረኩ አስተዳዳሪዎች የጉዳይ መዝገቦችዎን ማንበብ አይችሉም።",
+    "continueReport": "ቀጥል"
   },
   "reportStatus": {
     "DRAFT": "ረቂቅ",
@@ -470,8 +480,8 @@
     "purposeLEGAL_COMPLAINT": "የሕግ ክስ",
     "purposePROTECTION_ORDER": "የጥበቃ ትዕዛዝ",
     "purposeOTHER": "ሌላ",
-    "evidence": "ያለ ማስረጃ (ይግለጹ ብቻ)",
-    "evidenceHelp": "እንደ መልዕክቶች ወይም የሕክምና መዝገቦች ያሉ ማስረጃዎችን ይግለጹ። ምንም አይስቀሉ።",
+    "evidence": "ያለ ማስረጃ (መግለጫ ብቻ)",
+    "evidenceHelp": "ያለዎትን የማስረጃ ዓይነት ይምረጡ። ምንም ነገር አይስቀሉ።",
     "previousLegalAction": "የቀድሞ የሕግ እርምጃ",
     "previousLegalActionHelp": "ማንኛውም የቀድሞ ክስ ወይም የፍርድ ቤት ሂደት።",
     "urgency": "አስቸኳይነት",
@@ -492,8 +502,6 @@
     "submitOwn": "የራስዎን ግብዓቶች፣ የተደራጁ ግን በAI ያልተሻሻሉ፣ ያስገባሉ?",
     "useThisVersion": "ይህን ቅጂ ተጠቀም",
     "editInputs": "ተመልሼ ግብዓቶቼን ላስተካክል",
-    "simulateAiFail": "ቅድመ እይታ፦ AI የማይገኝበትን ሁኔታ አሳይ",
-    "simulateAiOk": "ቅድመ እይታ፦ የAI ማጠቃለያውን አሳይ",
     "sentTitle": "ሪፈራልዎ ተልኳል",
     "sentBody": "ሁኔታውን በዳሽቦርድዎ ውስጥ መከታተል ይችላሉ።",
     "toDashboard": "ወደ ዳሽቦርዴ ሂድ",
@@ -504,7 +512,27 @@
     "sectionUrgency": "አስቸኳይነት",
     "sectionStatement": "ተጨማሪ መግለጫ",
     "sectionLegal": "ተዛማጅ የሕግ ማጣቀሻዎች",
-    "legalDisclaimer": "አጠቃላይ የሕግ መረጃ እንጂ የሕግ ምክር አይደለም።"
+    "legalDisclaimer": "አጠቃላይ የሕግ መረጃ እንጂ የሕግ ምክር አይደለም።",
+    "draftSaved": "ሪፖርትዎ በዳሽቦርዴ ውስጥ እንደ ረቂቅ ተቀምጧል።",
+    "briefStale": "የሪፈራል ሰነዱ ከተዘጋጀ በኋላ መረጃዎ ተቀይሯል። እንደገና እየተዘጋጀ ነው።",
+    "reuseNote": "መገለጫዎና የተመረጠው ጉዳይ በራስ-ሰር ጥቅም ላይ ይውላሉ። የሪፖርት ዝርዝሮችን ብቻ ያክላሉ።",
+    "noIssues": "እስካሁን ንቁ ጉዳይ የለዎትም። ለመቀጠል አንድ ያክሉ።",
+    "chooseProvider": "ይህን ድርጅት ምረጥ",
+    "documentFor": "ለ{{provider}} የተዘጋጀ። አንዱን ስሪት ይምረጡ።",
+    "preparing": "የሪፈራል ሰነድዎ እየተዘጋጀ ነው…",
+    "aiInsufficient": "በAI የተሻሻለ ማጠቃለያ ለማዘጋጀት በቂ መረጃ የለም።",
+    "aiNotConfigured": "AI በአሁኑ ጊዜ በዚህ መድረክ ላይ አይገኝም።",
+    "aiFailed": "በAI የተሻሻለው ማጠቃለያ ሊዘጋጅ አልቻለም።",
+    "submitOwnYes": "አዎ፣ የራሴን መረጃ ተጠቀም (የተደራጀ ኦሪጅናል)",
+    "aiReadOnly": "የAI ጽሑፉ ሊስተካከል አይችልም። ለመቀየር መረጃዎን አስተካክለው እንደገና ያዘጋጁ።",
+    "useAi": "በAI የተሻሻለውን ማጠቃለያ ተጠቀም",
+    "useStructured": "የተደራጀውን ኦሪጅናል ተጠቀም",
+    "regenerate": "እንደገና አዘጋጅ",
+    "otherProvider": "ሌላ ድርጅት ምረጥ",
+    "chosenDocument": "የሪፈራል ሰነድ",
+    "aiStaleNotice": "በAI የተሻሻለው ማጠቃለያ ቀደም ሲል በመረጧቸው መስኮች ተጽፏል። እንደገና ያዘጋጁት ወይም የተደራጀውን ኦሪጅናል ይጠቀሙ።",
+    "sentManualTitle": "ሪፈራልዎ ተቀምጧል",
+    "sentManualBody": "የSafeBridge ቡድን በድርጅቱ በተረጋገጠ መንገድ ያደርሰዋል። ሁኔታውን በዳሽቦርዴ መከታተል ይችላሉ።"
   },
   "connect": {
     "title": "የ{{category}} አገልግሎቶች",
@@ -530,7 +558,8 @@
     "inPerson": "በአካል",
     "connect": "ተገናኝ",
     "whyMatch": "ለምን ተዛመደ",
-    "closed": "ዝግ"
+    "closed": "ዝግ",
+    "legalFocus": "የሕግ ትኩረት"
   },
   "consent": {
     "title": "ከ{{provider}} ጋር ይጋራ?",
@@ -549,7 +578,9 @@
     "modePARTNER_DASHBOARD": "የአጋር ዳሽቦርድ – አቅራቢው በመድረኩ ላይ በደህንነት ይቀበላል።",
     "modeMANUAL": "በእጅ የሚደረግ ሪፈራል – የSafeBridge ቡድን በአቅራቢው በተረጋገጠ መንገድ ያደርሰዋል።",
     "send": "ላክ",
-    "withheld": "በእርስዎ የተከለከለ"
+    "withheld": "በእርስዎ የተከለከለ",
+    "modeShortPARTNER_DASHBOARD": "የአጋር ዳሽቦርድ",
+    "modeShortMANUAL": "በእጅ ሪፈራል"
   },
   "referralDetail": {
     "title": "ሪፈራል",
@@ -557,7 +588,15 @@
     "timeline": "ዝማኔዎች",
     "withdraw": "ፈቃድ አንሳ",
     "withdrawNote": "ፈቃድ ማንሳት የአቅራቢውን መዳረሻ ያቆማል። አስቀድመው ያዩትን አይሰርዝም።",
-    "sentTo": "የተላከለት"
+    "sentTo": "የተላከለት",
+    "notFound": "ይህ ሪፈራል አይገኝም።",
+    "messageFrom": "ከ{{provider}} የመጣ መልእክት",
+    "shared": "የተጋራው",
+    "consentGivenOn": "ፈቃድ የተሰጠበት ቀን፦ {{date}}",
+    "consentWithdrawnOn": "ፈቃድ የተነሳበት ቀን፦ {{date}}",
+    "withdrawTitle": "ለ{{provider}} የሰጡትን ፈቃድ ያንሱ?",
+    "withdrawn": "ፈቃድ ተነስቷል።",
+    "withdrawConfirm": "ፈቃድ አንሳ"
   },
   "partnerReg": {
     "title": "እንደ አጋር ይመዝገቡ",
@@ -611,7 +650,21 @@
     "withdrawnBody": "ተረፊዋ ፈቃዷን አንስታለች። የሪፈራሉ ይዘት ከአሁን በኋላ አይገኝም።",
     "listingTitle": "ዝርዝሬን አስተካክል",
     "listingSave": "ዝርዝሩን አስቀምጥ",
-    "availability": "አሁን ሪፈራሎችን እየተቀበለ ነው"
+    "availability": "አሁን ሪፈራሎችን እየተቀበለ ነው",
+    "empty": "እዚህ ምንም ሪፈራል የለም።",
+    "statusUpdated": "ሁኔታው ተዘምኗል።",
+    "closedNote": "ይህ ሪፈራል ተዘግቷል።",
+    "status": {
+      "SENT": "አዲስ",
+      "PENDING_MANUAL_DELIVERY": "በእጅ መድረስ በመጠባበቅ ላይ",
+      "DELIVERED_MANUALLY": "በእጅ ደርሷል",
+      "RECEIVED": "ደርሷል",
+      "IN_REVIEW": "በግምገማ ላይ",
+      "SUPPORT_ARRANGED": "ድጋፍ ተዘጋጅቷል",
+      "UNABLE_TO_ASSIST": "መርዳት አልተቻለም",
+      "CLOSED": "ተዘግቷል",
+      "WITHDRAWN": "በተጎጂዋ ተነስቷል"
+    }
   },
   "admin": {
     "queueTitle": "የማረጋገጫ ወረፋ",
@@ -636,6 +689,49 @@
     "invalid": "እባክዎ ይህን እሴት ያረጋግጡ።",
     "aliasFormat": "ፊደላትን፣ ቁጥሮችን፣ ክፍተትን፣ ነጥብን፣ ሰረዝን ወይም አንደርስኮርን ይጠቀሙ (2–40 ቁምፊዎች)።",
     "passcodeShort": "የይለፍ ኮዱ ቢያንስ 6 ቁምፊዎች መሆን አለበት።",
-    "chooseOne": "እባክዎ አንድ አማራጭ ይምረጡ።"
+    "chooseOne": "እባክዎ አንድ አማራጭ ይምረጡ።",
+    "api": {
+      "REFERRAL_ALREADY_ACTIVE": "ለዚህ ሪፖርት ለዚህ ድርጅት ንቁ ሪፈራል አለዎት።",
+      "ISSUE_ARCHIVED": "ይህ ጉዳይ በማህደር ተቀምጧል። መጀመሪያ በዳሽቦርዴ ውስጥ ይመልሱት።",
+      "REPORT_ALREADY_REFERRED": "ይህ ሪፖርት አስቀድሞ ተልኳል፤ ሊስተካከል አይችልም።",
+      "FIELD_WITHHELD": "የተከለከለ መስክ ሊጋራ አይችልም። መጀመሪያ በዳሽቦርዴ ውስጥ ይቀይሩት።",
+      "PROVIDER_NOT_FOUND": "ይህ ድርጅት አይገኝም።",
+      "CONSENT_WORDING_OUTDATED": "የፈቃድ ቃሉ ተቀይሯል። እባክዎ እንደገና ይመልከቱት።"
+    }
+  },
+  "brief": {
+    "structuredHeading": "የሕግ ሪፈራል ማጠቃለያ – {{provider}}",
+    "notes": "ማስታወሻዎች",
+    "noLegalReferences": "ለዚህ ማጠቃለያ የተረጋገጠ የሕግ ማጣቀሻ የለም።"
+  },
+  "package": {
+    "withheldBySurvivor": "በተጎጂዋ የተከለከለ",
+    "notShared": "አልተጋራም (ምልክቱ ተነስቷል)",
+    "labels": {
+      "alias": "ቅጽል ስም",
+      "preferredLanguage": "የሚመርጡት ቋንቋ",
+      "region": "ክልል",
+      "city": "ከተማ",
+      "fullName": "ሙሉ ስም",
+      "ageRange": "የዕድሜ ክልል",
+      "safeContact": "ደህንነቱ የተጠበቀ መገናኛ",
+      "accessibilityNeeds": "የተደራሽነት ፍላጎቶች",
+      "issueType": "የጥቃቱ ዓይነት",
+      "isOngoing": "አሁንም እየቀጠለ ነው?",
+      "narrative": "የተፈጠረው",
+      "occurredOn": "የተፈጠረበት ጊዜ",
+      "incidentLocation": "የተፈጠረበት ቦታ",
+      "perpetrator": "ጉዳት ያደረሰው ሰው",
+      "healthConcern": "አሁን ያለ የጤና ስጋት",
+      "previousReport": "ቀደም ያለ ሪፖርት",
+      "witnesses": "ምስክሮች",
+      "desiredOutcomes": "የሚፈለገው እርዳታ",
+      "purpose": "የሪፖርቱ ዓላማ",
+      "evidenceAvailable": "ያለ ማስረጃ",
+      "previousLegalAction": "ቀደም ያለ የሕግ እርምጃ",
+      "urgency": "አስቸኳይነት",
+      "additionalStatement": "ተጨማሪ መግለጫ",
+      "legalSupportRequested": "የሕግ ድጋፍ ተጠይቋል"
+    }
   }
 }

@@ -54,7 +54,7 @@ export default function AdminQueue() {
               </p>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex items-center justify-between gap-3 rounded-xl bg-muted/60 px-4 py-3">
+              <div className="flex items-center justify-between gap-3 rounded-2xl bg-muted/60 px-4 py-3">
                 <span className="flex items-center gap-2">
                   <FileText className="size-5 text-muted-foreground" aria-hidden />
                   <span className="text-sm">

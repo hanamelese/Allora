@@ -9,7 +9,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTML
       <select
         ref={ref}
         className={cn(
-          'flex min-h-12 w-full appearance-none rounded-xl border border-input bg-surface py-2 pl-4 pr-10 text-base focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60 aria-[invalid=true]:border-danger',
+          'flex min-h-12 w-full appearance-none rounded-2xl border-[1.5px] border-input bg-surface py-2 pl-4 pr-10 text-base focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60 aria-[invalid=true]:border-danger',
           className,
         )}
         {...props}

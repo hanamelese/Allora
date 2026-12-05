@@ -46,7 +46,7 @@ export default function PartnerListing() {
                 {DAY_ORDER.map((d) => {
                   const h = p.workingHours[d];
                   return (
-                    <div key={d} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2">
+                    <div key={d} className="flex items-center gap-2 rounded-2xl border-[1.5px] border-border/80 px-3 py-2">
                       <span className="w-24 shrink-0 text-sm font-medium">{dayName(d)}</span>
                       <Input type="time" aria-label={`${dayName(d)} open`} className="min-h-10" defaultValue={h?.open} />
                       <span aria-hidden>–</span>

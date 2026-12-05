@@ -12,7 +12,7 @@ const badgeVariants = cva('inline-flex items-center gap-1 rounded-full px-3 py-0
       success: 'bg-success-soft text-success',
       warning: 'bg-warning-soft text-warning',
       danger: 'bg-danger-soft text-danger',
-      outline: 'border border-border text-foreground',
+      outline: 'border-[1.5px] border-input/60 bg-surface/70 text-foreground',
     },
   },
   defaultVariants: { variant: 'default' },

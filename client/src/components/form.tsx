@@ -69,7 +69,7 @@ export function CheckboxGroup({
         const checked = value.includes(o);
         const id = `${idPrefix}-${o}`;
         return (
-          <div key={o} className={cn('flex min-h-12 items-center gap-3 rounded-xl border px-4 py-2 transition-colors', checked ? 'border-primary bg-primary-soft' : 'border-input bg-surface')}>
+          <div key={o} className={cn('flex min-h-12 items-center gap-3 rounded-2xl border px-4 py-2 transition-colors', checked ? 'border-primary bg-primary-soft' : 'border-input bg-surface')}>
             <Checkbox id={id} checked={checked} onCheckedChange={(c) => onChange(c ? [...value, o] : value.filter((x) => x !== o))} />
             <Label htmlFor={id} className="flex-1 cursor-pointer font-normal">
               {labelFor(o)}

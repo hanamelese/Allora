@@ -3,17 +3,27 @@ import { Building2, Clock, Globe, Languages, Mail, MapPin, Phone, Sparkles, User
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import type { MockProvider } from '@/mock/data';
+import type { ProviderListing } from '@/lib/types';
 import { DAY_ORDER, isOpenNow } from '@/lib/hours';
 
-export function ProviderCard({ provider, onConnect }: { provider: MockProvider; onConnect: () => void }) {
+export function ProviderCard({
+  provider,
+  onConnect,
+  connectLabel,
+  corner = 'tl',
+}: {
+  corner?: 'tl' | 'br';
+  provider: ProviderListing;
+  onConnect: () => void;
+  connectLabel?: string;
+}) {
   const { t, i18n } = useTranslation();
   const open = isOpenNow(provider.workingHours);
   const dayName = (d: string) => new Intl.DateTimeFormat(i18n.language, { weekday: 'short' }).format(new Date(Date.UTC(2026, 0, 5 + DAY_ORDER.indexOf(d as never))));
   const c = provider.contactChannels;
 
   return (
-    <Card className="flex h-full flex-col">
+    <Card corner={corner} className="hover-lift flex h-full flex-col">
       <CardHeader className="gap-3">
         <div className="flex flex-wrap gap-2">
           <Badge variant="outline">
@@ -32,18 +42,26 @@ export function ProviderCard({ provider, onConnect }: { provider: MockProvider; 
             <Badge key={cat}>{t(`options.serviceCategory.${cat}`)}</Badge>
           ))}
         </div>
-        <p className="flex items-start gap-2 rounded-xl bg-accent-soft px-3 py-2 text-sm text-accent-dark">
-          <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>
-            <span className="font-semibold">{t('provider.whyMatch')}:</span> {provider.whyMatch}
-          </span>
-        </p>
+        {provider.whyMatch && (
+          <p className="flex items-start gap-2 rounded-2xl bg-accent-soft px-3 py-2 text-sm text-accent-dark">
+            <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden />
+            <span>
+              <span className="font-semibold">{t('provider.whyMatch')}:</span> {provider.whyMatch}
+            </span>
+          </p>
+        )}
+        {provider.legalFocus && provider.legalFocus.length > 0 && (
+          <p className="text-sm text-muted-foreground">
+            <span className="font-semibold text-foreground">{t('provider.legalFocus')}:</span> {provider.legalFocus.join(', ')}
+          </p>
+        )}
       </CardHeader>
       <CardContent className="flex-1 space-y-3 text-sm">
         <p className="flex items-start gap-2">
           <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
           <span>
-            {t(`options.region.${provider.region}`)}, {provider.city} · {provider.addressNote}
+            {t(`options.region.${provider.region}`)}, {provider.city}
+            {provider.addressNote ? ` · ${provider.addressNote}` : ''}
           </span>
         </p>
         <p className="flex items-start gap-2">
@@ -53,7 +71,7 @@ export function ProviderCard({ provider, onConnect }: { provider: MockProvider; 
             {provider.languages.map((l) => t(`options.language.${l}`)).join(', ')}
           </span>
         </p>
-        <details className="rounded-xl bg-muted/60 px-3 py-2">
+        <details className="rounded-2xl bg-muted/60 px-3 py-2">
           <summary className="cursor-pointer font-medium">{t('provider.hours')}</summary>
           <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-0.5">
             {DAY_ORDER.map((d) => {
@@ -105,7 +123,7 @@ export function ProviderCard({ provider, onConnect }: { provider: MockProvider; 
       </CardContent>
       <CardFooter>
         <Button className="w-full" onClick={onConnect}>
-          {t('provider.connect')}
+          {connectLabel ?? t('provider.connect')}
         </Button>
       </CardFooter>
     </Card>

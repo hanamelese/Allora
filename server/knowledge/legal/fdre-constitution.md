@@ -6,6 +6,7 @@ summaryPlain: ""
 sourceUrl: ""
 status: NEEDS_VERIFICATION
 lastVerified: ""
+tags: []
 ---
 
 TEAM: populate this entry from the official text only (Federal Negarit Gazette or another official source).

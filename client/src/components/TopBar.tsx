@@ -14,12 +14,12 @@ export function ProfilePill({ alias }: { alias: string }) {
     <Link
       to="/dashboard"
       aria-label={`${t('topbar.openDashboard')}: ${alias}`}
-      className="inline-flex min-h-10 max-w-[11rem] items-center gap-2 rounded-full border border-border bg-surface py-1 pl-1 pr-4 shadow-soft transition-colors hover:border-primary/40"
+      className="inline-flex min-h-11 max-w-[12rem] items-center gap-2.5 rounded-full border-[1.5px] border-border bg-surface py-1 pl-1 pr-5 shadow-soft transition-[box-shadow,border-color] hover:border-input hover:shadow-lift"
     >
-      <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-sm font-bold uppercase text-white">
+      <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent to-primary font-heading text-sm font-semibold uppercase text-white">
         {alias.trim().charAt(0)}
       </span>
-      <span className="truncate font-semibold">{alias}</span>
+      <span className="truncate font-medium">{alias}</span>
     </Link>
   );
 }
@@ -30,8 +30,8 @@ export function TopBar() {
   const logout = useLogout();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur">
-      <div className="container flex min-h-16 flex-wrap items-center justify-between gap-2 py-2">
+    <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
+      <div className="container flex min-h-16 flex-wrap items-center justify-between gap-2 rounded-[2rem] border-[1.5px] border-white/80 bg-surface/75 py-2 shadow-soft backdrop-blur-md sm:px-5">
         <Logo />
         <nav aria-label="Toolbar" className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
           <LanguageSwitcher />

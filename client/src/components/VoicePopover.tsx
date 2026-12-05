@@ -37,7 +37,7 @@ export function VoicePopover() {
         </Button>
       </PopoverTrigger>
       <PopoverContent>
-        <h2 className="mb-3 text-base font-semibold">{t('topbar.voiceTitle')}</h2>
+        <h2 className="mb-3 text-base font-medium">{t('topbar.voiceTitle')}</h2>
         <fieldset>
           <legend className="mb-2 text-sm font-medium text-muted-foreground">{t('topbar.voiceAmharic')}</legend>
           <RadioGroup value={voice} onValueChange={choose}>

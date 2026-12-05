@@ -137,7 +137,7 @@ export function ProfileForm({
         </VoiceField>
       </div>
 
-      <div className="space-y-5 rounded-2xl border border-border bg-background/60 p-5">
+      <div className="space-y-5 rounded-3xl border-[1.5px] border-border/80 bg-background/60 p-5">
         <VoiceField id="p-scm" kind="choice" label={L('safeContactMethod')} help={H('safeContactMethod')} aside={withhold('safeContact', L('safeContactMethod'))}>
           <Controller
             control={control}

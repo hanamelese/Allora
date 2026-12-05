@@ -92,7 +92,7 @@ export default function Onboarding() {
                     <CardContent>
                       <ul className="space-y-2">
                         {issues.map((i) => (
-                          <li key={i.id} className="flex flex-wrap items-center gap-2 rounded-xl bg-muted/60 px-4 py-3">
+                          <li key={i.id} className="flex flex-wrap items-center gap-2 rounded-2xl bg-muted/60 px-4 py-3">
                             <CircleCheck className="size-5 text-success" aria-hidden />
                             <span className="font-semibold">{t(`options.issueType.${i.issueType}`)}</span>
                             {i.isOngoing && <Badge variant="rose">{t('dashboard.ongoing')}</Badge>}

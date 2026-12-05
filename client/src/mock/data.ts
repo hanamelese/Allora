@@ -1,5 +1,6 @@
-// MOCK DATA for UI-only shells (Phase 1). All fictional. Replaced by live API data in later phases.
+// MOCK DATA for the remaining UI-only shells (Phase 4 screens). All fictional. Replaced by live API data in later phases.
 import type { ServiceCategory } from '@/lib/types';
+import type { PackageField } from '@shared/referral';
 
 export type Hours = Record<'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun', { open: string; close: string } | null>;
 
@@ -77,42 +78,19 @@ export const mockProviders: MockProvider[] = [
   },
 ];
 
-export interface PackageField {
-  key: string;
-  label: string;
-  value: string | null;
-  withheld?: boolean;
-  optional?: boolean;
-}
-
+/** Sample Referral Package for the Phase 4 `/connect` shell only (fictional). */
 export const mockPackage: PackageField[] = [
-  { key: 'alias', label: 'Alias', value: 'Hana (fictional)' },
-  { key: 'preferredLanguage', label: 'Preferred language', value: 'Amharic' },
-  { key: 'region', label: 'Region', value: 'Addis Ababa' },
-  { key: 'city', label: 'City', value: 'Addis Ababa', optional: true },
-  { key: 'fullName', label: 'Full name', value: null, withheld: true },
-  { key: 'ageRange', label: 'Age range', value: '25–34', optional: true },
-  { key: 'safeContact', label: 'Safe contact', value: 'SMS, weekday mornings', optional: true },
-  { key: 'issueType', label: 'Type of violence', value: 'Psychological' },
-  { key: 'narrative', label: 'What happened', value: 'Fictional sample narrative used for the prototype preview.', optional: true },
-  { key: 'perpetrator', label: 'Person who harmed her', value: null, withheld: true },
-  { key: 'desiredOutcomes', label: 'Help wanted', value: 'Someone to talk to; Legal help' },
-];
-
-export interface MockReferral {
-  id: string;
-  alias: string;
-  category: ServiceCategory;
-  status: string;
-  receivedAt: string;
-  issueType: string;
-}
-
-export const mockPartnerReferrals: MockReferral[] = [
-  { id: 'ref-1001', alias: 'Hana (fictional)', category: 'LEGAL', status: 'SENT', receivedAt: '2026-12-04', issueType: 'PSYCHOLOGICAL' },
-  { id: 'ref-1002', alias: 'Liya (fictional)', category: 'LEGAL', status: 'IN_REVIEW', receivedAt: '2026-12-02', issueType: 'PHYSICAL' },
-  { id: 'ref-1003', alias: 'Sara (fictional)', category: 'LEGAL', status: 'SUPPORT_ARRANGED', receivedAt: '2026-11-28', issueType: 'ECONOMIC' },
-  { id: 'ref-1004', alias: 'Tigist (fictional)', category: 'LEGAL', status: 'WITHDRAWN', receivedAt: '2026-11-25', issueType: 'SEXUAL' },
+  { key: 'alias', section: 'survivor', state: 'SHARED', optional: false, value: 'Hana (fictional)' },
+  { key: 'preferredLanguage', section: 'survivor', state: 'SHARED', optional: false, value: 'am' },
+  { key: 'region', section: 'survivor', state: 'SHARED', optional: false, value: 'ADDIS_ABABA' },
+  { key: 'city', section: 'survivor', state: 'SHARED', optional: true, value: 'Addis Ababa' },
+  { key: 'fullName', section: 'survivor', state: 'WITHHELD', optional: true },
+  { key: 'ageRange', section: 'survivor', state: 'SHARED', optional: true, value: 'AGE_25_34' },
+  { key: 'issueType', section: 'issue', state: 'SHARED', optional: false, value: 'PSYCHOLOGICAL' },
+  { key: 'isOngoing', section: 'issue', state: 'SHARED', optional: false, value: false },
+  { key: 'narrative', section: 'issue', state: 'SHARED', optional: true, value: 'Fictional sample narrative used for the prototype preview.' },
+  { key: 'perpetrator', section: 'issue', state: 'WITHHELD', optional: true },
+  { key: 'desiredOutcomes', section: 'issue', state: 'SHARED', optional: false, value: ['COUNSELLING'] },
 ];
 
 export const mockApplications = [
@@ -124,15 +102,3 @@ export const mockManualReferrals = [
   { id: 'ref-2001', provider: 'Adv. Selam T. (fictional volunteer lawyer)', channel: 'Phone +251-000-000-102', status: 'PENDING_MANUAL_DELIVERY', createdAt: '2026-12-04' },
   { id: 'ref-2002', provider: 'Hawassa Lakeside Health Centre (fictional)', channel: 'In person, entrance B', status: 'DELIVERED_MANUALLY', createdAt: '2026-12-01' },
 ];
-
-export const mockSurvivorReferral = {
-  id: 'ref-1001',
-  provider: 'Meskerem Legal Aid Collective (fictional)',
-  category: 'LEGAL' as ServiceCategory,
-  status: 'IN_REVIEW',
-  updates: [
-    { status: 'SENT', at: '2026-12-04 10:12', message: null },
-    { status: 'RECEIVED', at: '2026-12-04 14:30', message: 'Thank you. We have received your referral.' },
-    { status: 'IN_REVIEW', at: '2026-12-05 09:05', message: 'A staff member is reviewing it and will contact you through your chosen safe channel.' },
-  ],
-};

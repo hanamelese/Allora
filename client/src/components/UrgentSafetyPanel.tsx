@@ -13,17 +13,17 @@ export function UrgentSafetyPanel() {
       animate={{ opacity: 1, y: 0 }}
       role="region"
       aria-labelledby="urgent-title"
-      className="rounded-2xl border border-rose-dark/25 bg-rose-soft p-5"
+      className="rounded-3xl border-[1.5px] border-rose-dark/25 bg-rose-soft p-5"
     >
       <div className="flex items-start gap-3">
         <ShieldAlert className="mt-0.5 size-6 shrink-0 text-rose-dark" aria-hidden />
         <div className="space-y-3">
-          <h3 id="urgent-title" className="text-lg font-semibold text-rose-dark">
+          <h3 id="urgent-title" className="text-lg font-medium text-rose-dark">
             {t('urgent.title')}
           </h3>
           <p>{t('urgent.body')}</p>
           <div>
-            <h4 className="mb-2 font-semibold">{t('urgent.contactsTitle')}</h4>
+            <h4 className="mb-2 font-medium">{t('urgent.contactsTitle')}</h4>
             {contacts.length === 0 ? (
               <p className="text-muted-foreground">{t('urgent.noContacts')}</p>
             ) : (

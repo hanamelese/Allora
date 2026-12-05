@@ -41,7 +41,7 @@ export default function StaffLogin({ role }: { role: 'PROVIDER_STAFF' | 'ADMIN' 
             <span className="mb-2 flex size-14 items-center justify-center rounded-2xl bg-accent-soft text-accent-dark">
               {isAdmin ? <ShieldHalf className="size-7" aria-hidden /> : <Building2 className="size-7" aria-hidden />}
             </span>
-            <h1 className="text-3xl font-bold">{isAdmin ? t('staffLogin.adminTitle') : t('staffLogin.partnerTitle')}</h1>
+            <h1 className="text-3xl font-light">{isAdmin ? t('staffLogin.adminTitle') : t('staffLogin.partnerTitle')}</h1>
             <p className="text-muted-foreground">{isAdmin ? t('staffLogin.adminSubtitle') : t('staffLogin.partnerSubtitle')}</p>
           </CardHeader>
           <CardContent>
@@ -70,7 +70,7 @@ export default function StaffLogin({ role }: { role: 'PROVIDER_STAFF' | 'ADMIN' 
                 <Input type="password" {...fieldAria('st-pass', t('staffLogin.passwordHelp'), e.password?.message)} autoComplete="current-password" {...form.register('password')} />
               </VoiceField>
               {serverError && (
-                <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 font-medium text-danger">
+                <p role="alert" className="rounded-2xl bg-danger-soft px-4 py-3 font-medium text-danger">
                   {serverError}
                 </p>
               )}

@@ -2,28 +2,31 @@ import { useTranslation } from 'react-i18next';
 import { ShieldCheck } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import type { PackageField } from '@/mock/data';
+import type { PackageField } from '@shared/referral';
+import { packageLabel } from '@/components/PackageView';
 
-/** Consent modal (SDS §7.5.4). Nothing preselected: two explicit buttons. */
+/** Consent modal (SDS §7.5.4, §7.7). Nothing preselected: two explicit buttons. */
 export function ConsentModal({
   open,
   providerName,
   fields,
   onConsent,
   onDecline,
+  busy,
 }: {
   open: boolean;
   providerName: string;
   fields: PackageField[];
   onConsent: () => void;
   onDecline: () => void;
+  busy?: boolean;
 }) {
   const { t } = useTranslation();
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onDecline()}>
       <DialogContent closeLabel={t('common.close')}>
         <DialogHeader>
-          <span className="flex size-11 items-center justify-center rounded-full bg-primary-soft text-primary">
+          <span className="flex size-11 items-center justify-center rounded-full bg-gradient-to-br from-accent to-primary text-white shadow-soft">
             <ShieldCheck className="size-6" aria-hidden />
           </span>
           <DialogTitle>{t('consent.title', { provider: providerName })}</DialogTitle>
@@ -38,9 +41,9 @@ export function ConsentModal({
             <dt className="font-semibold">{t('consent.what')}</dt>
             <dd>
               <ul className="mt-1 flex flex-wrap gap-1.5">
-                {fields.filter((f) => !f.withheld).map((f) => (
+                {fields.filter((f) => f.state === 'SHARED').map((f) => (
                   <li key={f.key} className="rounded-full bg-muted px-3 py-0.5 text-sm">
-                    {f.label}
+                    {packageLabel(t, f.key)}
                   </li>
                 ))}
               </ul>
@@ -55,7 +58,9 @@ export function ConsentModal({
           <Button variant="outline" onClick={onDecline}>
             {t('consent.decline')}
           </Button>
-          <Button onClick={onConsent}>{t('consent.agree')}</Button>
+          <Button onClick={onConsent} disabled={busy}>
+            {busy ? t('common.saving') : t('consent.agree')}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

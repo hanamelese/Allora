@@ -14,7 +14,7 @@ export const TooltipContent = React.forwardRef<
     <TooltipPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
-      className={cn('z-50 max-w-xs rounded-xl bg-foreground px-3 py-2 text-sm text-white shadow-lift data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0', className)}
+      className={cn('z-50 max-w-xs rounded-2xl bg-foreground px-3 py-2 text-sm text-white shadow-lift data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0', className)}
       {...props}
     />
   </TooltipPrimitive.Portal>

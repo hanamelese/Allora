@@ -69,11 +69,82 @@ export interface CaseIssue {
 export interface ReferralSummary {
   id: string;
   category: ServiceCategory;
-  status: string;
+  status: ReferralStatus;
+  reportId: string | null;
   submissionMode: 'PARTNER_DASHBOARD' | 'MANUAL';
   issueId: string;
   createdAt: string;
   updatedAt: string;
   provider: { id: string; name: string; type: 'ORGANIZATION' | 'INDIVIDUAL' };
-  latestUpdate: { status: string; messageToSurvivor: string | null; createdAt: string } | null;
+  latestUpdate: { status: ReferralStatus; messageToSurvivor: string | null; createdAt: string } | null;
+}
+
+export type ReferralStatus = (typeof import('@shared/fields').REFERRAL_STATUSES)[number];
+export type SubmissionMode = 'PARTNER_DASHBOARD' | 'MANUAL';
+
+export interface Report {
+  id: string;
+  issueId: string;
+  purpose: string[];
+  evidenceAvailable: string[];
+  previousLegalAction: string | null;
+  urgency: string | null;
+  additionalStatement: string | null;
+  legalSupportRequested: boolean;
+  status: 'DRAFT' | 'READY' | 'REFERRED';
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type Hours = Record<'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun', { open: string; close: string } | null>;
+
+/** Public listing fields of a VERIFIED provider. */
+export interface ProviderListing {
+  id: string;
+  type: 'ORGANIZATION' | 'INDIVIDUAL';
+  name: string;
+  categories: ServiceCategory[];
+  description?: string;
+  region: string;
+  city: string;
+  addressNote: string | null;
+  contactChannels: { website?: string; phone?: string; email?: string; inPerson?: string };
+  workingHours: Hours;
+  languages: Language[];
+  isVolunteer: boolean;
+  submissionMode: SubmissionMode;
+  legalFocus?: string[];
+  /** Matching Service reason (Phase 4); absent in Phase 2. */
+  whyMatch?: string;
+}
+
+export interface ReferralDetail {
+  id: string;
+  category: ServiceCategory;
+  status: ReferralStatus;
+  submissionMode: SubmissionMode;
+  briefVersion: 'NONE' | 'AI_ENHANCED' | 'STRUCTURED_ORIGINAL';
+  issueId: string;
+  reportId: string | null;
+  createdAt: string;
+  updatedAt: string;
+  provider: { id: string; name: string; type: 'ORGANIZATION' | 'INDIVIDUAL'; contactChannels: ProviderListing['contactChannels'] };
+  consent: { grantedAt: string; withdrawnAt: string | null; status: 'GRANTED' | 'WITHDRAWN'; fieldsShared: string[]; wordingVersion: string };
+  package: import('@shared/referral').ReferralPackage;
+  updates: { status: ReferralStatus; createdAt: string; messageToSurvivor: string | null; fromProvider: boolean }[];
+}
+
+export interface PartnerReferralRow {
+  id: string;
+  category: ServiceCategory;
+  status: ReferralStatus;
+  briefVersion: string;
+  createdAt: string;
+  updatedAt: string;
+  withdrawn: boolean;
+  alias: string | null;
+}
+
+export interface PartnerReferralDetail extends Omit<PartnerReferralRow, 'alias'> {
+  package: import('@shared/referral').ReferralPackage | null;
 }

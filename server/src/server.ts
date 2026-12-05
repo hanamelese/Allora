@@ -12,6 +12,10 @@ import { authRouter } from './modules/auth/routes';
 import { profileRouter } from './modules/profile/routes';
 import { issuesRouter } from './modules/issues/routes';
 import { referralsRouter } from './modules/referrals/routes';
+import { reportsRouter } from './modules/reports/routes';
+import { providersRouter } from './modules/providers/routes';
+import { partnerRouter } from './modules/partner/routes';
+import { legalEntries } from './lib/knowledge';
 
 const app = express();
 app.disable('x-powered-by');
@@ -61,6 +65,9 @@ api.use('/auth', authRouter);
 api.use(profileRouter);
 api.use(issuesRouter);
 api.use(referralsRouter);
+api.use(reportsRouter);
+api.use(providersRouter);
+api.use(partnerRouter);
 api.use((_req, res) => res.status(404).json({ error: 'NOT_FOUND' }));
 api.use(errorHandler);
 
@@ -77,6 +84,8 @@ if (fs.existsSync(indexPath)) {
     res.type('html').send(injectAppConfig(indexHtml));
   });
 }
+
+legalEntries(); // load and validate the legal knowledge base once at start-up (logs counts only)
 
 app.listen(env.PORT, () => {
   console.log(`[server] SafeBridge API listening on :${env.PORT}`);

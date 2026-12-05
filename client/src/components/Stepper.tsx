@@ -7,7 +7,7 @@ export function Stepper({ steps, current }: { steps: string[]; current: number }
   return (
     <nav aria-label={t('onboarding.stepOf', { current: current + 1, total: steps.length })}>
       <p className="mb-3 text-sm font-medium text-muted-foreground">{t('onboarding.stepOf', { current: current + 1, total: steps.length })}</p>
-      <ol className="flex flex-wrap items-center gap-2">
+      <ol className="pill-bar inline-flex flex-wrap items-center gap-1.5 p-1.5">
         {steps.map((s, i) => {
           const done = i < current;
           const active = i === current;
@@ -15,18 +15,18 @@ export function Stepper({ steps, current }: { steps: string[]; current: number }
             <li key={s} className="flex items-center gap-2" aria-current={active ? 'step' : undefined}>
               <span
                 className={cn(
-                  'inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold',
-                  active && 'bg-primary text-white shadow-soft',
-                  done && 'bg-primary-soft text-primary-dark',
-                  !active && !done && 'bg-muted text-muted-foreground',
+                  'inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium',
+                  active && 'bg-surface text-foreground shadow-lift',
+                  done && 'text-foreground',
+                  !active && !done && 'text-foreground/75',
                 )}
               >
-                <span className={cn('flex size-6 items-center justify-center rounded-full text-xs', active ? 'bg-white/20' : 'bg-surface')}>
+                <span className={cn('flex size-6 items-center justify-center rounded-full text-xs', active ? 'bg-primary text-white' : done ? 'bg-primary/90 text-white' : 'bg-surface/80')}>
                   {done ? <Check className="size-3.5" aria-hidden /> : i + 1}
                 </span>
                 {s}
               </span>
-              {i < steps.length - 1 && <span aria-hidden className="hidden h-px w-6 bg-border sm:block" />}
+              
             </li>
           );
         })}

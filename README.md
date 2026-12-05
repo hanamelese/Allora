@@ -5,14 +5,23 @@ The design is specified in [docs/SDS.md](docs/SDS.md).
 
 > **Prototype – use fictional information only.** All seeded providers and accounts are fictional.
 
-## Status: Phase 1 (SDS §13)
+## Status: Phase 2 (SDS §13)
 
 | Area | State |
 |---|---|
-| Repo, Docker, Prisma schema (§5), seed (§12.4), i18n en/am, design system (§11) | Done |
-| Safe Account (alias + passcode), Survivor Profile, Case Issues, Anonymity Preferences, onboarding stepper, My Dashboard | **Functional, persisted** |
-| Partner and admin sign-in | Functional; their screens are UI shells |
-| Service Hub, report wizard, provider cards, consent modal, referral preview, partner/admin screens, Help Assistant, voice controls | **UI-only shells with mock data** |
+| Repo, Docker, Prisma schema (§5), seed (§12.4), i18n en/am, design system (§11) | Done (Phase 1) |
+| Safe Account, Survivor Profile, Case Issues, Anonymity Preferences, onboarding, My Dashboard | **Functional** (Phase 1) |
+| Confidential GBV Reporting wizard (§7.4): report, legal-aid provider, Legal Referral Brief, preview, consent, send | **Functional** (Phase 2) |
+| Brief Service (§8.3): Structured Original + AI-Enhanced Brief with fallback; legal knowledge base loader (§8.1) | **Functional** (Phase 2) |
+| Consent and referral engine (§7.7): consent records, encrypted package snapshots, withdrawal | **Functional** (Phase 2) |
+| Partner Dashboard inbox, referral detail and status updates with messages (§7.6) | **Functional** (Phase 2) |
+| Healthcare/psychosocial/protection connections and matching, provider registration, admin console, partner listing edit, Help Assistant, voice | UI-only shells (Phases 3–4) |
+
+### AI (optional)
+
+Set `LLM_API_KEY` (Anthropic API key) and optionally `LLM_MODEL` (default `claude-opus-5-5`) in `.env` to enable the AI-Enhanced Brief.
+Without a key, the brief step clearly says AI is unavailable and offers the Structured Original; everything else works.
+The LLM never receives withheld or unticked fields, legal names or contact details, and only `IN_FORCE` knowledge-base entries can be cited.
 
 ## Run with Docker
 
@@ -58,7 +67,7 @@ npm run dev        # API on :3000, Vite on :5173 (proxies /api)
 |---|---|---|
 | Admin | `/admin/login` | `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` from `.env` |
 | Partner staff (Meskerem Legal Aid, fictional) | `/partner/login` | `staff1@meskerem-legal.example.org` / `Partner-Demo-2026` |
-| Partner staff (Tesfa Counselling, fictional) | `/partner/login` | `staff2@tesfa-circle.example.org` / `Partner-Demo-2026` |
+| Partner staff (Tesfa Counselling, fictional; non-legal, no Phase 2 referrals) | `/partner/login` | `staff2@tesfa-circle.example.org` / `Partner-Demo-2026` |
 | Survivor | `/get-started` | Create a Safe Account with any alias |
 
 ## Team checklist before the demo

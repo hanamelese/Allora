@@ -48,7 +48,7 @@ export function HelpAssistant() {
       <AnimatePresence>
         {!open && (
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="fixed bottom-5 right-5 z-40">
-            <Button variant="ai" size="lg" className="shadow-lift" onClick={() => setOpen(true)} aria-haspopup="dialog">
+            <Button variant="ai" size="lg" className="border-[1.5px] border-white/60 bg-gradient-to-br from-accent to-primary shadow-frost" onClick={() => setOpen(true)} aria-haspopup="dialog">
               <MessageCircleQuestion aria-hidden />
               <span>{t('assistant.open')}</span>
             </Button>
@@ -65,14 +65,14 @@ export function HelpAssistant() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.22 }}
-            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-border bg-surface shadow-lift"
+            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col overflow-hidden border-[1.5px] border-border bg-surface/95 shadow-frost backdrop-blur-md sm:inset-y-3 sm:right-3 sm:rounded-card sm:rounded-tl-blob"
           >
-            <div className="flex items-center justify-between gap-2 border-b border-border bg-accent-soft px-5 py-4">
+            <div className="flex items-center justify-between gap-2 border-b-[1.5px] border-border/70 bg-gradient-to-br from-panel-light to-accent-soft px-6 py-5 sm:pl-12">
               <div className="flex items-center gap-2">
-                <span className="flex size-9 items-center justify-center rounded-full bg-accent text-white">
+                <span className="flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-accent to-primary text-white shadow-soft">
                   <Bot className="size-5" aria-hidden />
                 </span>
-                <h2 id="assistant-title" className="text-lg font-semibold">
+                <h2 id="assistant-title" className="text-xl font-light">
                   {t('assistant.title')}
                 </h2>
               </div>
@@ -82,11 +82,11 @@ export function HelpAssistant() {
             </div>
 
             <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4" aria-live="polite">
-              <div className="rounded-2xl rounded-tl-sm bg-accent-soft p-4">{t('assistant.intro')}</div>
+              <div className="rounded-3xl rounded-tl-md border-[1.5px] border-accent/20 bg-accent-soft p-4">{t('assistant.intro')}</div>
               {focusedField && <p className="text-sm font-medium text-accent-dark">{t('assistant.askingAbout', { field: focusedField })}</p>}
               {messages.map((m, i) => (
                 <div key={i} className={m.role === 'user' ? 'flex justify-end' : 'flex flex-col items-start gap-1'}>
-                  <div className={m.role === 'user' ? 'max-w-[85%] rounded-2xl rounded-tr-sm bg-primary px-4 py-3 text-white' : 'max-w-[85%] rounded-2xl rounded-tl-sm bg-muted px-4 py-3'}>
+                  <div className={m.role === 'user' ? 'max-w-[85%] rounded-3xl rounded-tr-md bg-primary px-4 py-3 text-white' : 'max-w-[85%] rounded-3xl rounded-tl-md bg-muted px-4 py-3'}>
                     {m.text}
                   </div>
                   {m.role === 'assistant' && (
@@ -103,7 +103,7 @@ export function HelpAssistant() {
                     key={c}
                     type="button"
                     onClick={() => ask(t(`assistant.${c}`))}
-                    className="min-h-10 rounded-full border border-accent/30 bg-surface px-4 py-1.5 text-sm font-medium text-accent-dark hover:bg-accent-soft"
+                    className="min-h-10 rounded-full border-[1.5px] border-accent/35 bg-surface px-4 py-1.5 text-sm font-medium text-accent-dark transition-colors hover:bg-accent-soft"
                   >
                     {t(`assistant.${c}`)}
                   </button>
@@ -112,7 +112,7 @@ export function HelpAssistant() {
             </div>
 
             <form
-              className="space-y-2 border-t border-border p-4"
+              className="space-y-2 border-t-[1.5px] border-border/70 p-4 sm:px-6"
               onSubmit={(e) => {
                 e.preventDefault();
                 ask(draft);
@@ -130,7 +130,7 @@ export function HelpAssistant() {
                   <Send aria-hidden />
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground">{t('assistant.historyNote')}</p>
+              <p className="text-sm text-muted-foreground">{t('assistant.historyNote')}</p>
             </form>
           </motion.aside>
         )}

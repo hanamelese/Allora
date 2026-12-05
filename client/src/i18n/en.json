@@ -4,6 +4,7 @@
     "tagline": "Safe, confidential support for women and girls in Ethiopia"
   },
   "common": {
+    "backToServices": "Back to Service Hub",
     "next": "Next",
     "back": "Back",
     "save": "Save",
@@ -340,6 +341,14 @@
     "providerType": {
       "ORGANIZATION": "Organization",
       "INDIVIDUAL": "Individual professional"
+    },
+    "evidence": {
+      "MEDICAL_RECORD": "Medical record",
+      "PHOTOS": "Photos",
+      "MESSAGES": "Messages or call records",
+      "WITNESS": "A witness",
+      "DOCUMENTS": "Other documents",
+      "OTHER": "Other"
     }
   },
   "withhold": {
@@ -435,7 +444,8 @@
     "deleteAccountConfirmLabel": "Type DELETE to confirm",
     "deleteAccountConfirm": "Delete everything",
     "privacyTitle": "What is stored and who can see it",
-    "privacyBody": "Your profile and Case Issues are stored encrypted. Only you can see them. Organizations only see what you consent to send them. Platform admins cannot read your Case Issues."
+    "privacyBody": "Your profile and Case Issues are stored encrypted. Only you can see them. Organizations only see what you consent to send them. Platform admins cannot read your Case Issues.",
+    "continueReport": "Continue"
   },
   "reportStatus": {
     "DRAFT": "Draft",
@@ -470,7 +480,7 @@
     "purposePROTECTION_ORDER": "Protection order",
     "purposeOTHER": "Other",
     "evidence": "Evidence available (describe only)",
-    "evidenceHelp": "Describe any evidence, such as messages or medical records. Do not upload anything.",
+    "evidenceHelp": "Tick the kinds of evidence you have. Do not upload anything.",
     "previousLegalAction": "Previous legal action",
     "previousLegalActionHelp": "Any earlier case or court process.",
     "urgency": "Urgency",
@@ -491,8 +501,6 @@
     "submitOwn": "Submit your own inputs, organized but not AI-enhanced?",
     "useThisVersion": "Use this version",
     "editInputs": "Go back and edit my inputs",
-    "simulateAiFail": "Preview: show the AI-unavailable state",
-    "simulateAiOk": "Preview: show the AI brief",
     "sentTitle": "Your referral has been sent",
     "sentBody": "You can follow its status in My Dashboard.",
     "toDashboard": "Go to My Dashboard",
@@ -503,7 +511,27 @@
     "sectionUrgency": "Urgency",
     "sectionStatement": "Additional statement",
     "sectionLegal": "Relevant legal references",
-    "legalDisclaimer": "General legal information, not legal advice."
+    "legalDisclaimer": "General legal information, not legal advice.",
+    "draftSaved": "Your report is saved as a draft in My Dashboard.",
+    "briefStale": "Your information changed since the referral document was prepared. It is being prepared again.",
+    "reuseNote": "Your profile and the chosen Case Issue are reused automatically. You only add report details.",
+    "noIssues": "You have no active Case Issues yet. Add one to continue.",
+    "chooseProvider": "Choose this organization",
+    "documentFor": "Prepared for {{provider}}. Choose one version.",
+    "preparing": "Preparing your referral document…",
+    "aiInsufficient": "There is not enough information to organize an AI-Enhanced Brief.",
+    "aiNotConfigured": "AI is not available on this platform right now.",
+    "aiFailed": "The AI-Enhanced Brief could not be generated.",
+    "submitOwnYes": "Yes, use my own inputs (Structured Original)",
+    "aiReadOnly": "The AI text cannot be edited. To change it, edit your inputs and regenerate.",
+    "useAi": "Use the AI-Enhanced Brief",
+    "useStructured": "Use the Structured Original",
+    "regenerate": "Regenerate",
+    "otherProvider": "Choose a different organization",
+    "chosenDocument": "Referral document",
+    "aiStaleNotice": "The AI-Enhanced Brief was written with the fields you had selected before. Regenerate it, or use the Structured Original.",
+    "sentManualTitle": "Your referral has been saved",
+    "sentManualBody": "The SafeBridge team will deliver it through the organization’s confirmed channel. You can follow its status in My Dashboard."
   },
   "connect": {
     "title": "{{category}} services",
@@ -529,7 +557,8 @@
     "inPerson": "In person",
     "connect": "Connect",
     "whyMatch": "Why this match",
-    "closed": "Closed"
+    "closed": "Closed",
+    "legalFocus": "Legal focus"
   },
   "consent": {
     "title": "Share with {{provider}}?",
@@ -548,7 +577,9 @@
     "modePARTNER_DASHBOARD": "Partner Dashboard – the provider receives it securely on the platform.",
     "modeMANUAL": "Manual referral – the SafeBridge team delivers it through the provider’s confirmed channel.",
     "send": "Send",
-    "withheld": "Withheld by you"
+    "withheld": "Withheld by you",
+    "modeShortPARTNER_DASHBOARD": "Partner Dashboard",
+    "modeShortMANUAL": "Manual referral"
   },
   "referralDetail": {
     "title": "Referral",
@@ -556,7 +587,15 @@
     "timeline": "Updates",
     "withdraw": "Withdraw consent",
     "withdrawNote": "Withdrawing stops the provider’s access. It cannot undo what they have already seen.",
-    "sentTo": "Sent to"
+    "sentTo": "Sent to",
+    "notFound": "This referral is not available.",
+    "messageFrom": "Message from {{provider}}",
+    "shared": "What was shared",
+    "consentGivenOn": "Consent given on {{date}}",
+    "consentWithdrawnOn": "Consent withdrawn on {{date}}",
+    "withdrawTitle": "Withdraw consent for {{provider}}?",
+    "withdrawn": "Consent withdrawn.",
+    "withdrawConfirm": "Withdraw consent"
   },
   "partnerReg": {
     "title": "Register as a partner",
@@ -610,7 +649,21 @@
     "withdrawnBody": "The survivor has withdrawn consent. The referral content is no longer available.",
     "listingTitle": "Edit my listing",
     "listingSave": "Save listing",
-    "availability": "Currently accepting referrals"
+    "availability": "Currently accepting referrals",
+    "empty": "No referrals here.",
+    "statusUpdated": "Status updated.",
+    "closedNote": "This referral is closed.",
+    "status": {
+      "SENT": "New",
+      "PENDING_MANUAL_DELIVERY": "Pending manual delivery",
+      "DELIVERED_MANUALLY": "Delivered manually",
+      "RECEIVED": "Received",
+      "IN_REVIEW": "In review",
+      "SUPPORT_ARRANGED": "Support arranged",
+      "UNABLE_TO_ASSIST": "Unable to assist",
+      "CLOSED": "Closed",
+      "WITHDRAWN": "Withdrawn by survivor"
+    }
   },
   "admin": {
     "queueTitle": "Verification queue",
@@ -635,6 +688,49 @@
     "invalid": "Please check this value.",
     "aliasFormat": "Use letters, numbers, spaces, dot, dash or underscore (2–40 characters).",
     "passcodeShort": "The passcode must be at least 6 characters.",
-    "chooseOne": "Please choose one option."
+    "chooseOne": "Please choose one option.",
+    "api": {
+      "REFERRAL_ALREADY_ACTIVE": "You already have an active referral to this organization for this report.",
+      "ISSUE_ARCHIVED": "This Case Issue is archived. Restore it in My Dashboard first.",
+      "REPORT_ALREADY_REFERRED": "This report has already been sent and can no longer be edited.",
+      "FIELD_WITHHELD": "A withheld field cannot be shared. Change it in My Dashboard first.",
+      "PROVIDER_NOT_FOUND": "This organization is not available.",
+      "CONSENT_WORDING_OUTDATED": "The consent wording has changed. Please review it again."
+    }
+  },
+  "brief": {
+    "structuredHeading": "Legal Referral Brief – {{provider}}",
+    "notes": "Notes",
+    "noLegalReferences": "No verified legal reference is available for this brief."
+  },
+  "package": {
+    "withheldBySurvivor": "Withheld by survivor",
+    "notShared": "Not shared (unticked)",
+    "labels": {
+      "alias": "Alias",
+      "preferredLanguage": "Preferred language",
+      "region": "Region",
+      "city": "City",
+      "fullName": "Full name",
+      "ageRange": "Age range",
+      "safeContact": "Safe contact",
+      "accessibilityNeeds": "Accessibility needs",
+      "issueType": "Type of violence",
+      "isOngoing": "Is it ongoing?",
+      "narrative": "What happened",
+      "occurredOn": "When it happened",
+      "incidentLocation": "Where it happened",
+      "perpetrator": "Person who caused harm",
+      "healthConcern": "Health concern now",
+      "previousReport": "Previous report",
+      "witnesses": "Witnesses",
+      "desiredOutcomes": "Help wanted",
+      "purpose": "Purpose of the report",
+      "evidenceAvailable": "Evidence available",
+      "previousLegalAction": "Previous legal action",
+      "urgency": "Urgency",
+      "additionalStatement": "Additional statement",
+      "legalSupportRequested": "Legal support requested"
+    }
   }
 }

@@ -110,9 +110,9 @@ export function IssueForm({
       </VoiceField>
       {ongoing === 'yes' && <UrgentSafetyPanel />}
 
-      <div className="space-y-5 rounded-2xl border border-border bg-background/60 p-5">
+      <div className="space-y-5 rounded-3xl border-[1.5px] border-border/80 bg-background/60 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-base font-semibold">{L('occurredOn')}</h3>
+          <h3 className="text-base font-medium">{L('occurredOn')}</h3>
           {withhold('occurredOn', L('occurredOn'))}
         </div>
         <div className="grid gap-5 md:grid-cols-2">
@@ -125,9 +125,9 @@ export function IssueForm({
         </div>
       </div>
 
-      <div className="space-y-5 rounded-2xl border border-border bg-background/60 p-5">
+      <div className="space-y-5 rounded-3xl border-[1.5px] border-border/80 bg-background/60 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-base font-semibold">{L('incidentPlaceNote')}</h3>
+          <h3 className="text-base font-medium">{L('incidentPlaceNote')}</h3>
           {withhold('incidentLocation', L('incidentRegion'))}
         </div>
         <div className="grid gap-5 md:grid-cols-2">
@@ -149,9 +149,9 @@ export function IssueForm({
         </VoiceField>
       </div>
 
-      <div className="space-y-5 rounded-2xl border border-border bg-background/60 p-5">
+      <div className="space-y-5 rounded-3xl border-[1.5px] border-border/80 bg-background/60 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-base font-semibold">{L('perpetratorRelationship')}</h3>
+          <h3 className="text-base font-medium">{L('perpetratorRelationship')}</h3>
           {withhold('perpetrator', L('perpetratorRelationship'))}
         </div>
         <VoiceField id="i-rel" kind="choice" label={L('perpetratorRelationship')} help={H('perpetratorRelationship')}>
@@ -175,7 +175,7 @@ export function IssueForm({
         </VoiceField>
       </div>
 
-      <div className="space-y-5 rounded-2xl border border-border bg-background/60 p-5">
+      <div className="space-y-5 rounded-3xl border-[1.5px] border-border/80 bg-background/60 p-5">
         <VoiceField id="i-health" group kind="choice" label={L('healthConcern')} help={H('healthConcern')} aside={withhold('healthConcern', L('healthConcern'))}>
           <Controller
             control={control}
@@ -190,7 +190,7 @@ export function IssueForm({
         )}
       </div>
 
-      <div className="space-y-5 rounded-2xl border border-border bg-background/60 p-5">
+      <div className="space-y-5 rounded-3xl border-[1.5px] border-border/80 bg-background/60 p-5">
         <VoiceField id="i-prev" kind="choice" label={L('previousReport')} help={H('previousReport')} aside={withhold('previousReport', L('previousReport'))}>
           <Controller
             control={control}
